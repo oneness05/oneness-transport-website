@@ -32,6 +32,18 @@ export default function BlogPage() {
       <section className="px-5 py-20">
         <div className="mx-auto grid max-w-7xl gap-8">
           <article className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[0.95fr_1.05fr]">
+            <Link href="/blog/dry-van-shipping-checklist-texas-shippers" className="relative block min-h-80 overflow-hidden" aria-label="Read Dry Van Shipping Checklist for Texas Shippers">
+              <Image src="/images/texas-dry-van-carrier.webp" alt="Navy semi-truck with a dry van trailer near Austin, Texas" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.02]" />
+            </Link>
+            <div className="p-8 sm:p-10 lg:p-12">
+              <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-slate-500"><span className="rounded-full bg-orange-100 px-3 py-1 text-orange-700">Texas Freight &amp; Shipper Resources</span><time dateTime="2026-11-29">November 29, 2026</time><span aria-hidden="true">&middot;</span><span>7 min read</span></div>
+              <h2 className="mt-5 text-3xl font-black leading-tight text-slate-950"><Link href="/blog/dry-van-shipping-checklist-texas-shippers" className="transition hover:text-orange-600">Dry Van Shipping Checklist for Texas Shippers</Link></h2>
+              <p className="mt-5 leading-8 text-slate-600">Prepare freight details, confirm trailer fit, coordinate appointments, agree on service terms, and organize shipping and delivery records.</p>
+              <Link href="/blog/dry-van-shipping-checklist-texas-shippers" className="mt-7 inline-flex items-center font-bold text-orange-600 hover:text-orange-700">Read the full article <span className="ml-2" aria-hidden="true">&rarr;</span></Link>
+            </div>
+          </article>
+
+          <article className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[0.95fr_1.05fr]">
             <Link href="/blog/how-to-calculate-trucking-fuel-surcharge" className="relative block min-h-80 overflow-hidden" aria-label="Read How to Calculate a Trucking Fuel Surcharge">
               <Image src="/images/trucking-fuel-surcharge-calculator-2026.webp" alt="Owner-operator reviewing a fuel receipt and tablet beside a dark blue tractor and white dry van at a diesel island" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.02]" />
             </Link>
