@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "yearly", priority: 0.8 },
     { url: `${baseUrl}/blog`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     {
+      url: `${baseUrl}/blog/dry-van-shipping-checklist-texas-shippers`,
+      lastModified: new Date("2026-11-29T08:00:00-06:00"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/blog/how-to-calculate-trucking-fuel-surcharge`,
       lastModified,
       changeFrequency: "monthly",
