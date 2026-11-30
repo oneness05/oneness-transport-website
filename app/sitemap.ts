@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.onenesstransport.com";
-  const lastModified = new Date("2026-09-17T15:26:00-05:00");
+  const lastModified = new Date("2026-11-30T15:00:00-06:00");
 
   return [
     { url: baseUrl, lastModified, changeFrequency: "monthly", priority: 1 },
@@ -11,6 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/broker-setup`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "yearly", priority: 0.8 },
     { url: `${baseUrl}/blog`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    {
+      url: `${baseUrl}/blog/fmcsa-clearinghouse-annual-query-guide-owner-operators`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     {
       url: `${baseUrl}/blog/dry-van-shipping-checklist-texas-shippers`,
       lastModified: new Date("2026-11-29T08:00:00-06:00"),
