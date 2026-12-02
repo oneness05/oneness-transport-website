@@ -32,6 +32,18 @@ export default function BlogPage() {
       <section className="px-5 py-20">
         <div className="mx-auto grid max-w-7xl gap-8">
           <article className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[0.95fr_1.05fr]">
+            <Link href="/blog/semi-truck-tire-tread-depth-dot-inspection-guide" className="relative block min-h-80 overflow-hidden" aria-label="Read the Semi-Truck Tire Tread Depth and DOT Inspection Guide">
+              <Image src="/images/semi-truck-tire-tread-depth-guide.webp" alt="Technician using a tread-depth gauge on a semi-truck tire beside a dark blue tractor and white dry van" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.02]" />
+            </Link>
+            <div className="p-8 sm:p-10 lg:p-12">
+              <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-slate-500"><span className="rounded-full bg-orange-100 px-3 py-1 text-orange-700">Truck Tires &amp; Equipment Compliance</span><time dateTime="2026-12-02">December 2, 2026</time><span aria-hidden="true">&middot;</span><span>11 min read</span></div>
+              <h2 className="mt-5 text-3xl font-black leading-tight text-slate-950"><Link href="/blog/semi-truck-tire-tread-depth-dot-inspection-guide" className="transition hover:text-orange-600">Semi-Truck Tire Tread Depth: DOT Limits and Inspection Guide</Link></h2>
+              <p className="mt-5 leading-8 text-slate-600">Measure steer, drive, and trailer tires correctly, recognize prohibited defects and uneven wear, and replace tires before the federal minimum becomes a roadside problem.</p>
+              <Link href="/blog/semi-truck-tire-tread-depth-dot-inspection-guide" className="mt-7 inline-flex items-center font-bold text-orange-600 hover:text-orange-700">Read the full article <span className="ml-2" aria-hidden="true">&rarr;</span></Link>
+            </div>
+          </article>
+
+          <article className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[0.95fr_1.05fr]">
             <Link href="/blog/fmcsa-clearinghouse-annual-query-guide-owner-operators" className="relative block min-h-80 overflow-hidden" aria-label="Read the FMCSA Clearinghouse Annual Query Guide for Owner-Operators">
               <Image src="/images/fmcsa-clearinghouse-annual-query-guide.webp" alt="Owner-operator reviewing an annual Clearinghouse compliance checklist beside a dark blue tractor and white dry van" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.02]" />
             </Link>
