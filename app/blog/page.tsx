@@ -32,6 +32,18 @@ export default function BlogPage() {
       <section className="px-5 py-20">
         <div className="mx-auto grid max-w-7xl gap-8">
           <article className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[0.95fr_1.05fr]">
+            <Link href="/blog/dot-medical-card-rules-cdl-drivers-2026" className="relative block min-h-80 overflow-hidden" aria-label="Read the 2026 DOT Medical Card Rules Guide for CDL Drivers">
+              <Image src="/images/dot-medical-card-electronic-filing-2026.webp" alt="Commercial driver reviewing a DOT medical certificate copy and electronic certification confirmation beside a dark blue dry van truck" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.02]" />
+            </Link>
+            <div className="p-8 sm:p-10 lg:p-12">
+              <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-slate-500"><span className="rounded-full bg-orange-100 px-3 py-1 text-orange-700">Driver Qualification &amp; Medical Compliance</span><time dateTime="2026-12-04">December 4, 2026</time><span aria-hidden="true">&middot;</span><span>11 min read</span></div>
+              <h2 className="mt-5 text-3xl font-black leading-tight text-slate-950"><Link href="/blog/dot-medical-card-rules-cdl-drivers-2026" className="transition hover:text-orange-600">DOT Medical Card Rules for CDL Drivers: 2026 Guide</Link></h2>
+              <p className="mt-5 leading-8 text-slate-600">Learn how electronic CDL medical certification works, which record counts as official proof, what carriers must file, and how to correct a missing result before dispatch.</p>
+              <Link href="/blog/dot-medical-card-rules-cdl-drivers-2026" className="mt-7 inline-flex items-center font-bold text-orange-600 hover:text-orange-700">Read the full article <span className="ml-2" aria-hidden="true">&rarr;</span></Link>
+            </div>
+          </article>
+
+          <article className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[0.95fr_1.05fr]">
             <Link href="/blog/semi-truck-tire-tread-depth-dot-inspection-guide" className="relative block min-h-80 overflow-hidden" aria-label="Read the Semi-Truck Tire Tread Depth and DOT Inspection Guide">
               <Image src="/images/semi-truck-tire-tread-depth-guide.webp" alt="Technician using a tread-depth gauge on a semi-truck tire beside a dark blue tractor and white dry van" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.02]" />
             </Link>
