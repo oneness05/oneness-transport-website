@@ -32,6 +32,18 @@ export default function BlogPage() {
       <section className="px-5 py-20">
         <div className="mx-auto grid max-w-7xl gap-8">
           <article className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[0.95fr_1.05fr]">
+            <Link href="/blog/dvir-requirements-owner-operators" className="relative block min-h-80 overflow-hidden" aria-label="Read the DVIR Requirements Guide for Owner-Operators and Small Carriers">
+              <Image src="/images/dvir-requirements-owner-operators.webp" alt="Driver inspecting a dark blue tractor and white dry van while completing a vehicle inspection report" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.02]" />
+            </Link>
+            <div className="p-8 sm:p-10 lg:p-12">
+              <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-slate-500"><span className="rounded-full bg-orange-100 px-3 py-1 text-orange-700">Vehicle Inspection &amp; Carrier Compliance</span><time dateTime="2026-12-11">December 11, 2026</time><span aria-hidden="true">&middot;</span><span>11 min read</span></div>
+              <h2 className="mt-5 text-3xl font-black leading-tight text-slate-950"><Link href="/blog/dvir-requirements-owner-operators" className="transition hover:text-orange-600">DVIR Requirements for Owner-Operators and Small Carriers</Link></h2>
+              <p className="mt-5 leading-8 text-slate-600">Learn when a written DVIR is required, which defects belong on it, how repairs must be certified, and which federal exception applies to a one-CMV carrier.</p>
+              <Link href="/blog/dvir-requirements-owner-operators" className="mt-7 inline-flex items-center font-bold text-orange-600 hover:text-orange-700">Read the full article <span className="ml-2" aria-hidden="true">&rarr;</span></Link>
+            </div>
+          </article>
+
+          <article className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[0.95fr_1.05fr]">
             <Link href="/blog/fmcsa-accident-register-post-crash-testing-checklist" className="relative block min-h-80 overflow-hidden" aria-label="Read the FMCSA Accident Register and Post-Crash Testing Checklist">
               <Image src="/images/fmcsa-accident-register-post-crash-testing.webp" alt="Owner-operator documenting a roadside incident beside a dark blue tractor and white dry van" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.02]" />
             </Link>
