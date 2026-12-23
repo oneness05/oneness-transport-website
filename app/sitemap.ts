@@ -4,13 +4,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.onenesstransport.com";
   const lastModified = new Date("2026-12-21T15:00:00-06:00");
 
+  const taxGuidePublished = new Date("2026-12-23T15:00:00-06:00");
+
   return [
     { url: baseUrl, lastModified, changeFrequency: "monthly", priority: 1 },
     { url: `${baseUrl}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: `${baseUrl}/broker-setup`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "yearly", priority: 0.8 },
-    { url: `${baseUrl}/blog`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/blog`, lastModified: taxGuidePublished, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/blog/trucking-tax-records-checklist-owner-operators`, lastModified: taxGuidePublished, changeFrequency: "monthly", priority: 0.9 },
     {
       url: `${baseUrl}/blog/fmcsa-revoked-10-elds-february-2027-deadline`,
       lastModified,
