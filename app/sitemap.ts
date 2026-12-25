@@ -6,13 +6,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const taxGuidePublished = new Date("2026-12-23T15:00:00-06:00");
 
+  const brokerGuidePublished = new Date("2026-12-25T15:00:00-06:00");
+
   return [
     { url: baseUrl, lastModified, changeFrequency: "monthly", priority: 1 },
     { url: `${baseUrl}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: `${baseUrl}/broker-setup`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "yearly", priority: 0.8 },
-    { url: `${baseUrl}/blog`, lastModified: taxGuidePublished, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/blog`, lastModified: brokerGuidePublished, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/blog/fmcsa-broker-transparency-proposed-rule`, lastModified: brokerGuidePublished, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/blog/trucking-tax-records-checklist-owner-operators`, lastModified: taxGuidePublished, changeFrequency: "monthly", priority: 0.9 },
     {
       url: `${baseUrl}/blog/fmcsa-revoked-10-elds-february-2027-deadline`,
