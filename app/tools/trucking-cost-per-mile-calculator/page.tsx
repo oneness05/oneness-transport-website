@@ -131,6 +131,7 @@ export default function TruckingCostPage() {
           <h2 className="text-2xl font-black text-slate-950">More resources for small carriers</h2>
           <Link href="/tools" className="mt-4 inline-block font-bold text-orange-700 underline underline-offset-4 hover:text-orange-800">Browse all free trucking tools</Link>
           <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/tools/trucking-trip-profit-calculator" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Trip profit calculator</Link>
             <Link href="/blog/how-to-calculate-trucking-cost-per-mile-owner-operators" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Cost-per-mile guide</Link>
             <Link href="/blog/how-to-calculate-trucking-fuel-surcharge" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Fuel surcharge guide</Link>
             <Link href="/blog/freight-factoring-comparison-owner-operators-2026" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Freight factoring guide</Link>
