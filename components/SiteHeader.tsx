@@ -6,7 +6,7 @@ const navItems = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/blog", label: "Blog" },
-  { href: "/tools/trucking-cost-per-mile-calculator", label: "Tools" },
+  { href: "/tools", label: "Tools" },
   { href: "/broker-setup", label: "Broker Setup" },
   { href: "/contact", label: "Contact" },
 ];
