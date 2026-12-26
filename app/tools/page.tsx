@@ -6,7 +6,7 @@ const siteUrl = "https://www.onenesstransport.com";
 const url = siteUrl + "/tools";
 const title = "Free Trucking Tools & Calculators";
 const description =
-  "Free trucking tools for owner-operators and small carriers. Use the cost-per-mile and break-even calculator today, and explore our upcoming freight planning tools.";
+  "Free trucking tools for owner-operators and small carriers. Estimate operating costs, break-even rates and individual load profitability with free interactive calculators.";
 
 export const metadata: Metadata = {
   title,
@@ -49,6 +49,7 @@ const tools: Tool[] = [
     shortName: "Trip Profit Calculator",
     description: "Estimate profit or loss on individual loads.",
     icon: ChartNoAxesCombined,
+    href: "/tools/trucking-trip-profit-calculator",
   },
   {
     name: "Fuel Surcharge Calculator",
