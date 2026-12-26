@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import PageShareBar from "@/components/PageShareBar";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.onenesstransport.com"),
@@ -72,6 +73,7 @@ export default function RootLayout({
       <body>
         <SiteHeader />
         {children}
+        <PageShareBar />
         <SiteFooter />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-Y042SNRWJD"
@@ -89,3 +91,4 @@ export default function RootLayout({
     </html>
   );
 }
+
