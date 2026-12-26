@@ -46,7 +46,8 @@ const structuredData = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Trucking Cost Per Mile Calculator", item: url },
+        { "@type": "ListItem", position: 2, name: "Tools", item: siteUrl + "/tools" },
+        { "@type": "ListItem", position: 3, name: "Trucking Cost Per Mile Calculator", item: url },
       ],
     },
   ],
@@ -67,7 +68,7 @@ export default function TruckingCostPage() {
       <section className="relative overflow-hidden bg-slate-950 px-5 py-14 text-white sm:py-20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(249,115,22,0.17),transparent_44%)]" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl">
-          <nav aria-label="Breadcrumb" className="text-sm text-slate-400"><Link href="/" className="hover:text-orange-400">Home</Link><span aria-hidden="true" className="mx-2">/</span><span className="text-slate-200" aria-current="page">Cost per mile calculator</span></nav>
+          <nav aria-label="Breadcrumb" className="text-sm text-slate-400"><Link href="/" className="hover:text-orange-400">Home</Link><span aria-hidden="true" className="mx-2">/</span><Link href="/tools" className="hover:text-orange-400">Tools</Link><span aria-hidden="true" className="mx-2">/</span><span className="text-slate-200" aria-current="page">Cost per mile calculator</span></nav>
           <p className="mt-7 text-sm font-bold uppercase tracking-[0.18em] text-orange-400">Free owner-operator tool</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">Trucking Cost Per Mile Calculator</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">Find your real all-mile operating cost, loaded-mile break-even rate and a target freight rate based on your own expenses and profit goals.</p>
@@ -128,6 +129,7 @@ export default function TruckingCostPage() {
       <section className="px-5 py-12">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-2xl font-black text-slate-950">More resources for small carriers</h2>
+          <Link href="/tools" className="mt-4 inline-block font-bold text-orange-700 underline underline-offset-4 hover:text-orange-800">Browse all free trucking tools</Link>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/blog/how-to-calculate-trucking-cost-per-mile-owner-operators" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Cost-per-mile guide</Link>
             <Link href="/blog/how-to-calculate-trucking-fuel-surcharge" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Fuel surcharge guide</Link>
