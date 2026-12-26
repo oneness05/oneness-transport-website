@@ -64,6 +64,11 @@ export default function TruckingCostPerMileArticle() {
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0 text-[1.0625rem] leading-8 text-slate-700">
             <p className="text-xl leading-9">A load can pay a strong-looking rate per loaded mile and still lose money. The reason is simple: the truck also creates costs while deadheading, waiting, being repaired, making loan payments, and preparing for expenses that arrive later.</p>
+            <aside className="mt-7 rounded-2xl border border-orange-200 bg-orange-50 p-6">
+              <h2 className="text-xl font-black text-slate-950">Calculate your own cost per mile</h2>
+              <p className="mt-2 text-sm leading-7 text-slate-700">Enter your actual mileage and costs to estimate your break-even and target freight rates.</p>
+              <Link href="/tools/trucking-cost-per-mile-calculator" className="mt-4 inline-flex rounded-lg bg-slate-950 px-5 py-3 text-sm font-black text-white hover:bg-orange-500 hover:text-slate-950">Use the free calculator</Link>
+            </aside>
             <p className="mt-6">The American Transportation Research Institute reported on July 15, 2026 that the industry-average cost to operate a truck in 2025 was <strong>$2.336 per mile</strong>. That benchmark is useful context, but it is not your price. Fleet size, financing, insurance, fuel economy, freight mix, driver compensation, and annual utilization can make one carrier&apos;s break-even very different from another&apos;s.</p>
 
             <section className="mt-10 overflow-hidden rounded-2xl border border-slate-200">

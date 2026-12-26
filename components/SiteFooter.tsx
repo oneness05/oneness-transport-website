@@ -39,6 +39,9 @@ export default function SiteFooter() {
             <Link className="block hover:text-orange-400" href="/services">
               Dry Van Services &amp; Coverage
             </Link>
+            <Link className="block hover:text-orange-400" href="/tools/trucking-cost-per-mile-calculator">
+              Free Trucking Cost Calculator
+            </Link>
             <Link className="block hover:text-orange-400" href="/blog">
               Freight Resources & Blog
             </Link>

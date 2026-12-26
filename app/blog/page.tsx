@@ -40,6 +40,9 @@ export default function BlogPage() {
             Clear reporting on trucking regulations plus practical resources for
             drivers, carriers, brokers, and shippers.
           </p>
+          <Link href="/tools/trucking-cost-per-mile-calculator" className="mt-7 inline-flex rounded-lg border border-orange-400 px-5 py-3 font-bold text-orange-300 hover:bg-orange-500 hover:text-slate-950">
+            Free trucking cost-per-mile calculator
+          </Link>
         </div>
       </section>
 

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:calculator": "node --test tests/trucking-cost-calculator.test.mjs"
   },
   "dependencies": {
     "@sanity/image-url": "^2.1.1",
