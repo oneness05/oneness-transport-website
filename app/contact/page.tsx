@@ -82,13 +82,13 @@ function ContactItem({
 }) {
   return (
     <div>
-      <p className="text-sm font-bold uppercase tracking-wider text-orange-600">
+      <p className="text-sm font-bold uppercase tracking-wider text-orange-700">
         {label}
       </p>
       {href ? (
         <a
           href={href}
-          className="mt-2 block text-lg font-bold text-slate-950 hover:text-orange-600"
+          className="mt-2 block text-lg font-bold text-slate-950 hover:text-orange-700"
         >
           {value}
         </a>
