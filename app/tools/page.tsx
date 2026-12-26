@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Calculator, ChartNoAxesCombined, Fuel, Gauge, Truck, Wallet, ArrowUpRight, type LucideIcon } from "lucide-react";
 
 const siteUrl = "https://www.onenesstransport.com";
 const url = siteUrl + "/tools";
@@ -30,41 +31,44 @@ export const metadata: Metadata = {
 type Tool = {
   name: string;
   description: string;
-  result: string;
+  icon: LucideIcon;
+  shortName?: string;
   href?: string;
 };
 
 const tools: Tool[] = [
   {
     name: "Trucking Cost Per Mile Calculator",
-    description: "Estimate your monthly operating costs, including fuel, equipment, insurance, maintenance, deadhead miles and revenue-based fees.",
-    result: "Cost per mile, break-even rate and target freight rate",
+    shortName: "Cost Per Mile Calculator",
+    description: "Operating costs and break-even freight rates.",
+    icon: Calculator,
     href: "/tools/trucking-cost-per-mile-calculator",
   },
   {
     name: "Trucking Trip Profit Calculator",
-    description: "Plan individual loads with anticipated freight revenue, loaded and empty miles, fuel, tolls and other trip expenses.",
-    result: "Estimated profit or loss for one trip",
+    shortName: "Trip Profit Calculator",
+    description: "Estimate profit or loss on individual loads.",
+    icon: ChartNoAxesCombined,
   },
   {
     name: "Fuel Surcharge Calculator",
-    description: "Estimate a fuel surcharge from a diesel price, base fuel price and assumed fuel economy. Compare the result with your contract terms.",
-    result: "Estimated fuel surcharge per mile and per load",
+    description: "Calculate fuel surcharges per mile and load.",
+    icon: Fuel,
   },
   {
     name: "Deadhead Cost Calculator",
-    description: "Understand the cost of driving an empty truck, including the impact of unpaid miles on a load’s effective rate.",
-    result: "Empty-mile cost and effective rate per total mile",
+    description: "Understand the cost of driving empty.",
+    icon: Truck,
   },
   {
     name: "Trucking Fuel Cost Calculator",
-    description: "Plan diesel expenses using trip distance, estimated miles per gallon and your expected fuel price.",
-    result: "Estimated fuel gallons and total fuel expense",
+    description: "Estimate diesel consumption and trip expenses.",
+    icon: Gauge,
   },
   {
     name: "Truck Payment Calculator",
-    description: "Explore how purchase price, down payment, interest rate and financing term could affect an equipment payment.",
-    result: "Estimated monthly loan payment and total interest",
+    description: "Estimate equipment financing payments.",
+    icon: Wallet,
   },
 ];
 
@@ -108,57 +112,49 @@ export default function ToolsPage() {
   return (
     <main className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <section className="relative overflow-hidden bg-slate-950 px-5 py-14 text-white sm:py-20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(249,115,22,0.18),transparent_48%)]" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl">
-          <nav aria-label="Breadcrumb" className="text-sm text-slate-400">
+      <section className="relative overflow-hidden bg-slate-950 px-4 pt-7 text-white sm:px-6 sm:pt-12">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(249,115,22,0.12),transparent_55%)]" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl">
+          <nav aria-label="Breadcrumb" className="text-xs text-slate-400 sm:text-sm">
             <Link href="/" className="hover:text-orange-400">Home</Link>
             <span aria-hidden="true" className="mx-2">/</span>
             <span aria-current="page" className="text-slate-200">Tools</span>
           </nav>
-          <h1 className="mt-7 max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">
+          <h1 className="mt-4 max-w-4xl text-3xl font-black leading-tight tracking-tight sm:mt-5 sm:text-5xl lg:text-6xl">
             Free trucking tools <span className="text-orange-400">&amp; calculators</span>
           </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-            Practical resources for owner-operators, dispatchers and small carriers. Start with your actual operating costs, then explore tools we are developing for trip expenses, fuel and equipment planning.
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:mt-4 sm:text-lg sm:leading-8">
+            Practical resources for owner-operators, dispatchers and small carriers. Plan operating costs, fuel and freight expenses in one place.
           </p>
-          <a href="#tool-directory" className="mt-7 inline-flex rounded-xl bg-orange-500 px-6 py-3.5 font-black text-slate-950 transition hover:bg-orange-400">Explore trucking tools</a>
-          <p className="mt-4 text-sm text-slate-400">Free to use · No signup for the available calculator</p>
         </div>
       </section>
 
-      <section id="tool-directory" aria-labelledby="directory-heading" className="scroll-mt-36 bg-slate-50 px-5 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 id="directory-heading" className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Choose a trucking tool</h2>
-              <p className="mt-3 max-w-2xl leading-7 text-slate-600">Open an available calculator or see what is planned for this resource library.</p>
-            </div>
-            <p className="text-sm font-semibold text-slate-600">{availableTools.length} available · {tools.length - availableTools.length} coming soon</p>
+      <section id="tool-directory" aria-labelledby="directory-heading" className="scroll-mt-36 bg-slate-950 px-4 pb-10 pt-7 text-white sm:px-6 sm:pb-16 sm:pt-10">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+            <h2 id="directory-heading" className="text-lg font-bold tracking-tight text-white sm:text-2xl">Choose a trucking tool</h2>
+            <p className="text-xs font-medium text-slate-400 sm:text-sm">{availableTools.length} available · {tools.length - availableTools.length} coming soon</p>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 lg:grid-cols-3 lg:gap-5">
             {tools.map((tool) => (
-              <article key={tool.name} className={`flex min-w-0 flex-col rounded-2xl border bg-white p-6 sm:p-7 ${tool.href ? "border-orange-300 shadow-md shadow-orange-100/60" : "border-slate-200 shadow-sm"}`}>
-                <div className="flex items-center gap-2">
-                  <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${tool.href ? "bg-emerald-600" : "bg-slate-400"}`} />
-                  <span className={`text-xs font-bold uppercase tracking-wide ${tool.href ? "text-emerald-700" : "text-slate-600"}`}>{tool.href ? "Available now" : "Coming soon"}</span>
-                </div>
-                <h3 className="mt-5 text-xl font-black leading-snug tracking-tight text-slate-950 sm:text-2xl">{tool.name}</h3>
-                <p className="mt-3 flex-1 leading-7 text-slate-600">{tool.description}</p>
-                <div className="mt-6 border-t border-slate-100 pt-4">
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{tool.href ? "What you can calculate" : "Planned result"}</p>
-                  <p className="mt-2 text-sm font-semibold leading-6 text-slate-900">{tool.result}</p>
-                </div>
+              <article key={tool.name} className="min-w-0">
                 {tool.href ? (
-                  <Link href={tool.href} aria-label={`Open ${tool.name}`} className="mt-6 inline-flex items-center justify-center rounded-xl bg-orange-500 px-5 py-3.5 font-black text-slate-950 transition hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">
-                    Open calculator <span aria-hidden="true" className="ml-2">&rarr;</span>
+                  <Link
+                    href={tool.href}
+                    aria-label={`Open ${tool.name}`}
+                    className="group flex h-full min-w-0 flex-col rounded-2xl border border-emerald-700/70 bg-slate-900 p-3 transition-colors hover:border-orange-400 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400 sm:rounded-3xl sm:p-6"
+                  >
+                    <ToolCardContent tool={tool} />
                   </Link>
                 ) : (
-                  <p className="mt-6 rounded-xl bg-slate-100 px-5 py-3.5 text-center text-sm font-semibold text-slate-600">In development</p>
+                  <div className="flex h-full min-w-0 flex-col rounded-2xl border border-slate-700 bg-slate-900 p-3 sm:rounded-3xl sm:p-6">
+                    <ToolCardContent tool={tool} />
+                  </div>
                 )}
               </article>
             ))}
           </div>
+          <p className="mt-5 text-xs leading-5 text-slate-400 sm:text-sm">Available calculators are free to use with no signup. New tools will open here after they are tested.</p>
         </div>
       </section>
 
@@ -192,5 +188,24 @@ export default function ToolsPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+function ToolCardContent({ tool }: { tool: Tool }) {
+  const Icon = tool.icon;
+  return (
+    <>
+      <div className="flex items-start justify-between gap-1">
+        <Icon aria-hidden="true" strokeWidth={1.8} className={`h-6 w-6 shrink-0 sm:h-8 sm:w-8 ${tool.href ? "text-emerald-400" : "text-slate-400"}`} />
+        {tool.href && <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-orange-400 sm:h-5 sm:w-5" />}
+      </div>
+      <h3 className="mt-3 break-words text-[15px] font-bold leading-[1.3] tracking-tight text-white sm:mt-5 sm:text-xl lg:text-2xl">{tool.shortName ?? tool.name}</h3>
+      <p className="mt-2 flex-1 text-[13px] leading-[1.5] text-slate-300 sm:mt-3 sm:text-base sm:leading-7">{tool.description}</p>
+      <div className="mt-3 sm:mt-5">
+        <span className={`inline-flex max-w-full items-center rounded-full px-2 py-1 text-[11px] font-semibold leading-none sm:px-3 sm:py-1.5 sm:text-xs ${tool.href ? "bg-emerald-950 text-emerald-300 ring-1 ring-inset ring-emerald-800/60" : "bg-slate-800 text-slate-300 ring-1 ring-inset ring-slate-700"}`}>
+          {tool.href ? "Available" : "Coming soon"}
+        </span>
+      </div>
+    </>
   );
 }
