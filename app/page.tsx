@@ -5,7 +5,7 @@ import Link from "next/link";
 const siteUrl = "https://www.onenesstransport.com";
 
 export const metadata: Metadata = {
-  title: "Austin Dry Van Trucking Company | Oneness Transport",
+  title: "Austin Dry Van Trucking Company",
   description:
     "Austin, Texas dry van carrier for full truckload freight. $1M liability, $100K cargo coverage and responsive dispatch. Call 512-363-3649.",
   alternates: { canonical: siteUrl },
@@ -179,7 +179,7 @@ export default function Home() {
 
       <section className="bg-slate-100 px-5 py-20">
         <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-600">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-700">
             Our Services
           </p>
           <h2 className="mt-3 text-4xl font-black text-slate-950">
@@ -201,9 +201,9 @@ export default function Home() {
           </div>
           <Link
             href="/services"
-            className="mt-8 inline-block font-bold text-orange-600 hover:text-orange-700"
+            className="mt-8 inline-block font-bold text-orange-700 hover:text-orange-800"
           >
-            Explore all services &#8594;
+            Explore all dry van freight services &#8594;
           </Link>
         </div>
       </section>
@@ -211,7 +211,7 @@ export default function Home() {
       <section className="bg-white px-5 py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-600">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-700">
               Why ONENESS TRANSPORT
             </p>
             <h2 className="mt-3 text-4xl font-black text-slate-950">
@@ -245,7 +245,7 @@ export default function Home() {
             />
           </div>
           <div className="p-8 lg:p-12 lg:pl-2">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-600">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-700">
               Freight Resources
             </p>
             <h2 className="mt-3 text-3xl font-black text-slate-950 sm:text-4xl">
@@ -298,7 +298,7 @@ export default function Home() {
 function Snapshot({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-slate-700 bg-slate-950/70 p-5">
-      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+      <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
         {label}
       </p>
       <p className="mt-2 font-bold text-white">{value}</p>

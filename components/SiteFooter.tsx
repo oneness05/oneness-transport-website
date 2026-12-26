@@ -36,6 +36,9 @@ export default function SiteFooter() {
             <Link className="block hover:text-orange-400" href="/broker-setup">
               Broker Setup & Documents
             </Link>
+            <Link className="block hover:text-orange-400" href="/services">
+              Dry Van Services &amp; Coverage
+            </Link>
             <Link className="block hover:text-orange-400" href="/blog">
               Freight Resources & Blog
             </Link>
@@ -43,7 +46,7 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-slate-800 px-5 py-5 text-center text-sm text-slate-500">
+      <div className="border-t border-slate-800 px-5 py-5 text-center text-sm text-slate-400">
         Copyright {new Date().getFullYear()} ONENESS TRANSPORT LLC. All rights reserved.
       </div>
     </footer>
