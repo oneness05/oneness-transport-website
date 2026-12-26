@@ -132,6 +132,7 @@ export default function TruckingTripProfitPage() {
             <Link href="/tools" className="rounded-xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-slate-800">All free trucking tools</Link>
             <Link href="/tools/trucking-cost-per-mile-calculator" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Cost per mile calculator</Link>
             <Link href="/blog/how-to-calculate-trucking-cost-per-mile-owner-operators" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Cost-per-mile guide</Link>
+            <Link href="/tools/fuel-surcharge-calculator" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Fuel surcharge calculator</Link>
             <Link href="/blog/how-to-calculate-trucking-fuel-surcharge" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Fuel surcharge guide</Link>
           </div>
           <p className="mt-7 text-sm leading-7 text-slate-600">Developed with AI assistance by ONENESS TRANSPORT LLC. The tool uses disclosed formulas and user-supplied assumptions for general business planning, not accounting, tax, legal or financial advice. It is not a freight quote or promise of earnings.</p>

@@ -6,7 +6,7 @@ const siteUrl = "https://www.onenesstransport.com";
 const url = siteUrl + "/tools";
 const title = "Free Trucking Tools & Calculators";
 const description =
-  "Free trucking tools for owner-operators and small carriers. Estimate operating costs, break-even rates and individual load profitability with free interactive calculators.";
+  "Free trucking tools for owner-operators and small carriers. Estimate operating costs, trip profitability and trucking fuel surcharges with free interactive calculators.";
 
 export const metadata: Metadata = {
   title,
@@ -55,6 +55,7 @@ const tools: Tool[] = [
     name: "Fuel Surcharge Calculator",
     description: "Calculate fuel surcharges per mile and load.",
     icon: Fuel,
+    href: "/tools/fuel-surcharge-calculator",
   },
   {
     name: "Deadhead Cost Calculator",

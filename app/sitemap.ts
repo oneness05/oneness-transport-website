@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/tools`, lastModified: new Date("2026-12-26T00:00:00-06:00"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/tools/trucking-cost-per-mile-calculator`, lastModified: new Date("2026-12-26T00:00:00-06:00"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/tools/trucking-trip-profit-calculator`, lastModified: new Date("2026-12-26T00:00:00-06:00"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/tools/fuel-surcharge-calculator`, lastModified: new Date("2026-12-26T00:00:00-06:00"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/blog/fmcsa-broker-transparency-proposed-rule`, lastModified: brokerGuidePublished, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/blog/trucking-tax-records-checklist-owner-operators`, lastModified: taxGuidePublished, changeFrequency: "monthly", priority: 0.9 },
     {
