@@ -5,7 +5,7 @@ import { getPublicShareUrl, getWhatsAppShareUrl } from "../lib/page-sharing.ts";
 const origin = "https://www.onenesstransport.com";
 
 test("public website pages share canonical production URLs", () => {
-  for (const path of ["/", "/about", "/contact", "/services", "/broker-setup", "/blog", "/tools", "/service-area"]) {
+  for (const path of ["/", "/about", "/contact", "/services", "/broker-setup", "/blog", "/tools", "/service-area", "/diesel-prices"]) {
     assert.equal(getPublicShareUrl(path), path === "/" ? origin : origin + path);
   }
 });
