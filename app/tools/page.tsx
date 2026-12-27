@@ -6,7 +6,7 @@ const siteUrl = "https://www.onenesstransport.com";
 const url = siteUrl + "/tools";
 const title = "Free Trucking Tools & Calculators";
 const description =
-  "Free trucking tools for owner-operators and small carriers. Estimate operating costs, trip profit, fuel surcharges, deadhead mileage and diesel expenses with free interactive calculators.";
+  "Free trucking tools for owner-operators and small carriers. Estimate operating costs, trip profit, fuel surcharges, deadhead mileage, diesel expenses and truck payments with free interactive calculators.";
 
 export const metadata: Metadata = {
   title,
@@ -88,10 +88,10 @@ export default function ToolsPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h2 id="directory-heading" className="text-lg font-bold tracking-tight text-white sm:text-2xl">Choose a trucking tool</h2>
-            <p className="text-xs font-medium text-slate-400 sm:text-sm">{availableTools.length} available · {truckingTools.length - availableTools.length} coming soon</p>
+            <p className="text-xs font-medium text-slate-400 sm:text-sm">{availableTools.length} available{truckingTools.length > availableTools.length ? ` · ${truckingTools.length - availableTools.length} coming soon` : ""}</p>
           </div>
           <div className="mt-4 sm:mt-6"><TruckingToolsGrid /></div>
-          <p className="mt-5 text-xs leading-5 text-slate-400 sm:text-sm">Available calculators are free to use with no signup. New tools will open here after they are tested.</p>
+          <p className="mt-5 text-xs leading-5 text-slate-400 sm:text-sm">All available calculators are free to use with no signup.</p>
         </div>
       </section>
 
