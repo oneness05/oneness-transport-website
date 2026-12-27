@@ -32,8 +32,9 @@ export const truckingTools: Tool[] = [
   },
   {
     name: "Deadhead Cost Calculator",
-    description: "Understand the cost of driving empty.",
+    description: "Estimate empty-mile costs and their impact on trip profit.",
     icon: Truck,
+    href: "/tools/deadhead-cost-calculator",
   },
   {
     name: "Trucking Fuel Cost Calculator",
