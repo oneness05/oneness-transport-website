@@ -3,10 +3,10 @@ import Image from "next/image";
 
 const navItems = [
   { href: "/", label: "Home" },
+  { href: "/tools", label: "Tools" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/blog", label: "Blog" },
-  { href: "/tools", label: "Tools" },
   { href: "/broker-setup", label: "Broker Setup" },
   { href: "/contact", label: "Contact" },
 ];
