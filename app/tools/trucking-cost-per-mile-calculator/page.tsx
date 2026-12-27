@@ -133,6 +133,7 @@ export default function TruckingCostPage() {
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/tools/trucking-trip-profit-calculator" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Trip profit calculator</Link>
             <Link href="/blog/how-to-calculate-trucking-cost-per-mile-owner-operators" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Cost-per-mile guide</Link>
+            <Link href="/tools/deadhead-cost-calculator" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Deadhead cost calculator</Link>
             <Link href="/blog/how-to-calculate-trucking-fuel-surcharge" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Fuel surcharge guide</Link>
             <Link href="/blog/freight-factoring-comparison-owner-operators-2026" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-700 hover:border-orange-600">Freight factoring guide</Link>
           </div>
