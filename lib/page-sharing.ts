@@ -2,7 +2,7 @@ const SITE_ORIGIN = "https://www.onenesstransport.com";
 
 const publicPages = new Set([
   "/", "/about", "/services", "/service-area", "/broker-setup",
-  "/contact", "/blog", "/articles", "/tools",
+  "/contact", "/blog", "/articles", "/tools", "/diesel-prices",
 ]);
 
 /** Only share public content paths, without query strings, tracking or form data. */
