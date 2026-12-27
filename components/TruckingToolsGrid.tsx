@@ -37,8 +37,8 @@ export const truckingTools: Tool[] = [
     href: "/tools/deadhead-cost-calculator",
   },
   {
-    name: "Trucking Fuel Cost Calculator",
-    description: "Estimate diesel, DEF, fuel discounts and trip fuel costs.",
+    name: "Fuel Cost Calculator",
+    description: "Estimate gas or diesel trip costs for any vehicle, plus detailed truck fuel budgets.",
     icon: Gauge,
     href: "/tools/trucking-fuel-cost-calculator",
   },
