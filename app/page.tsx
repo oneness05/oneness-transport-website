@@ -149,7 +149,7 @@ export default function Home() {
           <div className="mt-7 flex flex-wrap items-end justify-between gap-2 sm:mt-9">
             <div>
               <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Free trucking calculators</h2>
-              <p className="mt-1 text-xs text-slate-400 sm:text-sm">{availableTools.length} available · {truckingTools.length - availableTools.length} coming soon · No signup</p>
+              <p className="mt-1 text-xs text-slate-400 sm:text-sm">{availableTools.length} available{truckingTools.length > availableTools.length ? ` · ${truckingTools.length - availableTools.length} coming soon` : ""} · No signup</p>
             </div>
             <Link href="/tools" className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-orange-300 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-300">
               All tools <ArrowRight aria-hidden="true" className="h-4 w-4" />
