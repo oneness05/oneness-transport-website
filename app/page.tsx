@@ -1,30 +1,34 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, MapPin, Truck } from "lucide-react";
+import TruckingToolsGrid, { availableTools, truckingTools } from "@/components/TruckingToolsGrid";
+import { formatPublicationDate, newestArticles } from "@/lib/blog-articles";
 
 const siteUrl = "https://www.onenesstransport.com";
+const title = "Trucking Calculators, News & Austin Dry Van Carrier";
+const description = "Use free trucking calculators, explore the latest trucking news and owner-operator guides, and connect with ONENESS TRANSPORT LLC, an Austin, Texas dry van freight carrier.";
+const image = "/images/texas-dry-van-carrier.webp";
+const latestArticles = newestArticles().slice(0, 8);
 
 export const metadata: Metadata = {
-  title: "Austin Dry Van Trucking Company",
-  description:
-    "Austin, Texas dry van carrier for full truckload freight. $1M liability, $100K cargo coverage and responsive dispatch. Call 512-363-3649.",
+  title,
+  description,
   alternates: { canonical: siteUrl },
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Oneness Transport",
     url: siteUrl,
-    title: "Austin Dry Van Trucking Company | Oneness Transport",
-    description:
-      "Dependable 53-foot dry van full truckload transportation based in Austin, Texas, with responsive dispatch and verified carrier credentials.",
-    images: [
-      {
-        url: "/images/texas-dry-van-carrier.webp",
-        width: 1400,
-        height: 788,
-        alt: "Oneness Transport dry van truck serving Texas freight lanes",
-      },
-    ],
+    title: title + " | Oneness Transport",
+    description,
+    images: [{ url: image, width: 1400, height: 788, alt: "Illustration of a navy tractor and white dry van serving Texas freight lanes" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: title + " | Oneness Transport",
+    description,
+    images: [image],
   },
 };
 
@@ -80,6 +84,36 @@ const homepageJsonLd = {
       inLanguage: "en-US",
     },
     {
+      "@type": "WebPage",
+      "@id": siteUrl + "/#homepage",
+      url: siteUrl,
+      name: title,
+      description,
+      isPartOf: { "@id": siteUrl + "/#website" },
+      about: { "@id": siteUrl + "/#organization" },
+      inLanguage: "en-US",
+      mainEntity: [
+        {
+          "@type": "ItemList",
+          name: "Available trucking calculators",
+          numberOfItems: availableTools.length,
+          itemListElement: availableTools.map((tool, index) => ({
+            "@type": "ListItem", position: index + 1, name: tool.name,
+            url: siteUrl + tool.href,
+          })),
+        },
+        {
+          "@type": "ItemList",
+          name: "Latest trucking articles",
+          numberOfItems: latestArticles.length,
+          itemListElement: latestArticles.map((article, index) => ({
+            "@type": "ListItem", position: index + 1, name: article.title,
+            url: siteUrl + article.href,
+          })),
+        },
+      ],
+    },
+    {
       "@type": "Service",
       "@id": `${siteUrl}/#dry-van-service`,
       name: "Dry Van Full Truckload Transportation",
@@ -93,238 +127,101 @@ const homepageJsonLd = {
   ],
 };
 
-const trustItems = [
-  "Active interstate carrier",
-  "$1,000,000 auto liability",
-  "$100,000 cargo coverage",
-  "Modern 2023 Kenworth T680",
-];
-
 export default function Home() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(homepageJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <section className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(249,115,22,0.18),transparent_38%)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:py-28">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-orange-400">
-              Austin, Texas &bull; Interstate Motor Carrier
-            </p>
-            <h1 className="mt-5 max-w-4xl text-5xl font-black leading-tight tracking-tight sm:text-6xl">
-              Austin dry van trucking for full truckload freight.
-              <span className="block text-orange-500">
-                Reliable capacity. Responsive dispatch.
-              </span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-              ONENESS TRANSPORT LLC provides dependable 53-foot dry van service
-              for brokers and shippers throughout Texas and interstate lanes,
-              backed by professional communication and modern equipment.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Link
-                href="/broker-setup"
-                className="rounded-lg bg-orange-500 px-6 py-3.5 font-bold text-slate-950 transition hover:bg-orange-400"
-              >
-                View Broker Setup
-              </Link>
-              <a
-                href="mailto:dispatch@onenesstransport.com"
-                className="rounded-lg border border-slate-600 px-6 py-3.5 font-bold text-white transition hover:border-orange-400 hover:text-orange-400"
-              >
-                Email Dispatch
-              </a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd).replace(/</g, "\\u003c") }} />
+
+      <section aria-labelledby="home-heading" className="relative overflow-hidden bg-slate-950 px-4 pb-9 pt-8 text-white sm:px-6 sm:pb-14 sm:pt-12">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.15),transparent_60%)]" />
+        <div className="relative mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="min-w-0">
+              <h1 id="home-heading" className="max-w-4xl text-[clamp(1.875rem,5vw,3.5rem)] font-black leading-tight tracking-tight">
+                Trucking tools, <span className="text-orange-400">news &amp; resources</span>
+              </h1>
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-300 sm:text-lg sm:leading-8">
+                Free calculators and practical freight insights for owner-operators, drivers, dispatchers and small carriers. From ONENESS TRANSPORT LLC, Austin, Texas.
+              </p>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-7 shadow-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-400">
-              Carrier Snapshot
-            </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              <Snapshot label="Legal Name" value="ONENESS TRANSPORT LLC" />
-              <Snapshot label="Equipment" value="53-foot Dry Van" />
-              <Snapshot label="MC Number" value="91452779" />
-              <Snapshot label="USDOT Number" value="4853711" />
-              <Snapshot label="Home Base" value="Austin, Texas" />
-              <Snapshot label="Dispatch" value="512-363-3649" />
+          <div className="mt-7 flex flex-wrap items-end justify-between gap-2 sm:mt-9">
+            <div>
+              <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Free trucking calculators</h2>
+              <p className="mt-1 text-xs text-slate-400 sm:text-sm">{availableTools.length} available · {truckingTools.length - availableTools.length} coming soon · No signup</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white px-5 py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {trustItems.map((item) => (
-              <div
-                key={item}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-6"
-              >
-                <div className="text-2xl text-orange-500" aria-hidden="true">
-                  &#10003;
-                </div>
-                <p className="mt-3 font-bold text-slate-900">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slate-100 px-5 py-20">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-700">
-            Our Services
-          </p>
-          <h2 className="mt-3 text-4xl font-black text-slate-950">
-            Reliable capacity for your freight
-          </h2>
-          <div className="mt-9 grid gap-6 md:grid-cols-3">
-            <ServiceCard
-              title="Full Truckload"
-              text="Dedicated dry van capacity for point-to-point freight movements."
-            />
-            <ServiceCard
-              title="Regional Freight"
-              text="Professional service throughout Texas and surrounding markets."
-            />
-            <ServiceCard
-              title="Dedicated Support"
-              text="Responsive dispatch communication from pickup through delivery."
-            />
-          </div>
-          <Link
-            href="/services"
-            className="mt-8 inline-block font-bold text-orange-700 hover:text-orange-800"
-          >
-            Explore all dry van freight services &#8594;
-          </Link>
-        </div>
-      </section>
-
-      <section className="bg-white px-5 py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-700">
-              Why ONENESS TRANSPORT
-            </p>
-            <h2 className="mt-3 text-4xl font-black text-slate-950">
-              Built around trust, safety, and communication
-            </h2>
-            <p className="mt-5 max-w-xl leading-8 text-slate-600">
-              We understand that reliable freight transportation depends on
-              more than equipment. Brokers and shippers need clear updates,
-              dependable appointments, professional conduct, and careful freight
-              handling.
-            </p>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Feature title="Professional Communication" />
-            <Feature title="Safety-First Operations" />
-            <Feature title="Modern Equipment" />
-            <Feature title="On-Time Performance" />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slate-100 px-5 py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-3xl bg-white shadow-sm lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative aspect-[16/10] min-h-72 overflow-hidden lg:h-full">
-            <Image
-              src="/images/texas-dry-van-carrier.webp"
-              alt="Modern dry van carrier serving Texas"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="p-8 lg:p-12 lg:pl-2">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-700">
-              Freight Resources
-            </p>
-            <h2 className="mt-3 text-3xl font-black text-slate-950 sm:text-4xl">
-              How to choose a reliable dry van carrier in Texas
-            </h2>
-            <p className="mt-5 max-w-2xl leading-8 text-slate-600">
-              A practical seven-point checklist for brokers and shippers covering
-              authority, insurance, equipment, safety, scheduling, and communication.
-            </p>
-            <Link
-              href="/blog/how-to-choose-dry-van-carrier-texas"
-              className="mt-7 inline-flex rounded-lg bg-slate-950 px-6 py-3.5 font-bold text-white transition hover:bg-orange-500 hover:text-slate-950"
-            >
-              Read the article
+            <Link href="/tools" className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-orange-300 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-300">
+              All tools <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
+          <div className="mt-4 sm:mt-5"><TruckingToolsGrid /></div>
         </div>
       </section>
 
-      <section className="bg-orange-500 px-5 py-16 text-slate-950">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em]">
-              Ready to work together?
-            </p>
-            <h2 className="mt-2 text-3xl font-black">
-              Contact dispatch about your next load.
-            </h2>
+      <section aria-labelledby="latest-articles-heading" className="bg-slate-50 px-4 py-10 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="latest-articles-heading" className="text-2xl font-black tracking-tight text-slate-950 sm:text-4xl">Latest trucking news &amp; guides</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">Regulatory updates, compliance checklists and practical owner-operator business advice.</p>
+            </div>
+            <Link href="/blog" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-orange-800 transition hover:border-orange-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700 sm:px-5">
+              View all articles <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="tel:+15123633649"
-              className="rounded-lg bg-slate-950 px-6 py-3.5 font-bold text-white"
-            >
-              Call 512-363-3649
-            </a>
-            <a
-              href="mailto:dispatch@onenesstransport.com"
-              className="rounded-lg border-2 border-slate-950 px-6 py-3 font-bold"
-            >
-              Email Dispatch
-            </a>
+          <div className="mt-6 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {latestArticles.map((article) => (
+              <article key={article.href} className="min-w-0">
+                <Link href={article.href} className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-colors hover:border-orange-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700 sm:rounded-2xl">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-200">
+                    <Image src={article.image} alt={article.alt} fill loading="lazy" sizes="(min-width: 1280px) 300px, (min-width: 1024px) 24vw, (min-width: 360px) 48vw, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-3 sm:p-4">
+                    <p className="break-words text-[10px] font-bold leading-4 text-orange-800 sm:text-xs">{article.category}</p>
+                    <h3 className="mt-1.5 break-words text-[14px] font-bold leading-snug tracking-tight text-slate-950 group-hover:text-orange-800 sm:mt-2 sm:text-lg">{article.title}</h3>
+                    <p className="mt-2 hidden text-sm leading-6 text-slate-600 sm:block">{article.description}</p>
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-1.5 pt-3 text-[11px] leading-4 text-slate-500 sm:text-xs">
+                      <time dateTime={article.publishedDate}>{formatPublicationDate(article.publishedDate)}</time>
+                      <span className="inline-flex items-center gap-1 font-semibold text-orange-800">Read <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" /></span>
+                    </div>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-5 text-slate-500">Article images are illustrative. See the individual guides for their sources, publication dates and editorial notes.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="company-heading" className="bg-white px-4 py-10 sm:px-6 sm:py-14">
+        <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[.8fr_1.2fr]">
+          <div className="relative aspect-[16/9] overflow-hidden bg-slate-900 lg:aspect-auto lg:min-h-64">
+            <Image src={image} alt="Illustration of a navy tractor and white dry van in Texas" fill loading="lazy" sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          </div>
+          <div className="p-5 sm:p-8">
+            <h2 id="company-heading" className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Austin dry van freight carrier</h2>
+            <p className="mt-2 font-bold text-orange-800">Driven by Integrity. Delivered with Excellence.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+              ONENESS TRANSPORT LLC provides 53-foot dry van full truckload service for brokers and shippers throughout Texas and interstate lanes.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-slate-700">
+              <span className="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" className="h-4 w-4 text-orange-700" /> Austin, TX</span>
+              <span className="inline-flex items-center gap-1.5"><Truck aria-hidden="true" className="h-4 w-4 text-orange-700" /> 53-foot dry van</span>
+              <span>MC 91452779</span><span>USDOT 4853711</span>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link href="/broker-setup" className="rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Broker setup</Link>
+              <Link href="/services" className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:border-orange-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Freight services</Link>
+              <Link href="/about" className="py-2.5 text-sm font-bold text-orange-800 underline-offset-4 hover:underline">About us</Link>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-slate-700">
+              <a href="tel:+15123633649" className="hover:text-orange-800">512-363-3649</a>
+              <a href="mailto:dispatch@onenesstransport.com" className="break-all hover:text-orange-800">dispatch@onenesstransport.com</a>
+            </div>
           </div>
         </div>
       </section>
     </main>
-  );
-}
-
-function Snapshot({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-slate-700 bg-slate-950/70 p-5">
-      <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-        {label}
-      </p>
-      <p className="mt-2 font-bold text-white">{value}</p>
-    </div>
-  );
-}
-
-function ServiceCard({ title, text }: { title: string; text: string }) {
-  return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-xl">
-        &#128667;
-      </div>
-      <h3 className="mt-5 text-xl font-bold text-slate-950">{title}</h3>
-      <p className="mt-3 leading-7 text-slate-600">{text}</p>
-    </article>
-  );
-}
-
-function Feature({ title }: { title: string }) {
-  return (
-    <div className="rounded-2xl border border-slate-200 p-6">
-      <div className="text-xl text-orange-500" aria-hidden="true">
-        &#10003;
-      </div>
-      <p className="mt-3 font-bold text-slate-950">{title}</p>
-    </div>
   );
 }
