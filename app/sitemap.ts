@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { newestArticles } from "@/lib/blog-articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.onenesstransport.com";
@@ -8,8 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const brokerGuidePublished = new Date("2026-12-25T15:00:00-06:00");
 
+  const homeRedesign = new Date("2026-12-26T00:00:00-06:00");
+  const latestArticle = newestArticles()[0];
+  const latestPublished = latestArticle ? new Date(latestArticle.publishedDate + "T00:00:00-06:00") : homeRedesign;
+  const homeLastModified = new Date(Math.max(homeRedesign.getTime(), latestPublished.getTime()));
+
   return [
-    { url: baseUrl, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: baseUrl, lastModified: homeLastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: `${baseUrl}/broker-setup`, lastModified, changeFrequency: "monthly", priority: 0.9 },
