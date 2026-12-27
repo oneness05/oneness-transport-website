@@ -6,7 +6,7 @@ const siteUrl = "https://www.onenesstransport.com";
 const url = siteUrl + "/tools";
 const title = "Free Trucking Tools & Calculators";
 const description =
-  "Free trucking tools for owner-operators and small carriers. Estimate operating costs, trip profit, fuel surcharges and deadhead mileage costs with free interactive calculators.";
+  "Free trucking tools for owner-operators and small carriers. Estimate operating costs, trip profit, fuel surcharges, deadhead mileage and diesel expenses with free interactive calculators.";
 
 export const metadata: Metadata = {
   title,
