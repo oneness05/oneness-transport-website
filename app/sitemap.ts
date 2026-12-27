@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/broker-setup`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "yearly", priority: 0.8 },
     { url: `${baseUrl}/blog`, lastModified: brokerGuidePublished, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/diesel-prices`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/tools`, lastModified: new Date("2026-12-27T00:00:00-06:00"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/tools/trucking-cost-per-mile-calculator`, lastModified: new Date("2026-12-27T00:00:00-06:00"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/tools/trucking-trip-profit-calculator`, lastModified: new Date("2026-12-27T00:00:00-06:00"), changeFrequency: "monthly", priority: 0.8 },

@@ -53,7 +53,12 @@ export const truckingTools: Tool[] = [
 export const availableTools = truckingTools.filter((tool) => tool.href);
 export default function TruckingToolsGrid() {
   return (
-    <div className="grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+    <>
+      <Link href="/diesel-prices" className="group mb-3 flex items-center justify-between gap-3 rounded-2xl border border-orange-400/50 bg-gradient-to-r from-slate-900 to-slate-800 p-4 hover:border-orange-300 focus-visible:outline-2 focus-visible:outline-orange-400 sm:mb-5 sm:p-6">
+        <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4"><Fuel aria-hidden="true" className="mt-1 h-7 w-7 shrink-0 text-orange-400 sm:mt-0 sm:h-9 sm:w-9"/><div><h3 className="text-lg font-black text-white sm:text-2xl">Diesel Prices &amp; Fuel Surcharge Tracker</h3><p className="mt-1 text-xs leading-5 text-slate-300 sm:text-sm">Weekly EIA data, interactive state map, price history and fuel estimates.</p></div></div>
+        <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 text-orange-300 transition-transform group-hover:translate-x-0.5 sm:h-6 sm:w-6"/>
+      </Link>
+      <div className="grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 lg:grid-cols-3 lg:gap-5">
             {truckingTools.map((tool) => (
               <article key={tool.name} className="min-w-0">
                 {tool.href ? (
@@ -72,6 +77,7 @@ export default function TruckingToolsGrid() {
               </article>
             ))}
           </div>
+    </>
   );
 }
 

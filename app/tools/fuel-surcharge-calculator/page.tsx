@@ -55,6 +55,7 @@ export default function FuelSurchargePage() {
           <p className="mt-5 text-xs font-bold uppercase tracking-wider text-orange-300 sm:text-sm">Free calculator · No signup</p>
           <h1 className="mt-3 max-w-4xl text-3xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Trucking Fuel <span className="text-orange-400">Surcharge Calculator</span></h1>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-300 sm:text-lg sm:leading-8">Calculate the surcharge for a dry-van or other freight load, see how changing diesel prices affects the contracted amount, and compare it with your estimated fuel costs.</p>
+          <Link href="/diesel-prices" className="mt-4 inline-flex items-center rounded-xl border border-orange-400/50 bg-slate-900 px-4 py-3 text-sm font-bold text-orange-300 hover:border-orange-300">Find the latest weekly EIA diesel price →</Link>
         </div>
       </section>
       <div className="-mt-5 relative"><FuelSurchargeCalculator /></div>

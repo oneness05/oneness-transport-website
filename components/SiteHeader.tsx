@@ -4,6 +4,7 @@ import Image from "next/image";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/tools", label: "Tools" },
+  { href: "/diesel-prices", label: "Diesel Prices" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
@@ -30,7 +31,7 @@ export default function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-5 xl:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -50,7 +51,7 @@ export default function SiteHeader() {
         </a>
       </div>
 
-      <nav className="flex gap-4 overflow-x-auto border-t border-slate-800 px-5 py-3 lg:hidden">
+      <nav className="flex gap-4 overflow-x-auto border-t border-slate-800 px-5 py-3 xl:hidden">
         {navItems.map((item) => (
           <Link
             key={item.href}
