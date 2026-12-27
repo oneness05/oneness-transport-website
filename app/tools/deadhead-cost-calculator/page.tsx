@@ -115,6 +115,7 @@ export default function DeadheadCostPage() {
             <Link href="/tools/trucking-trip-profit-calculator" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-800 hover:border-orange-600">Trip profit calculator</Link>
             <Link href="/tools/fuel-surcharge-calculator" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-800 hover:border-orange-600">Fuel surcharge calculator</Link>
             <Link href="/tools/trucking-fuel-cost-calculator" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-800 hover:border-orange-600">Trucking fuel cost calculator</Link>
+            <Link href="/tools/truck-payment-calculator" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-800 hover:border-orange-600">Truck payment calculator</Link>
             <Link href="/blog/how-to-calculate-trucking-cost-per-mile-owner-operators" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-800 hover:border-orange-600">Guide to trucking cost per mile</Link>
           </div>
           <p className="mt-7 text-sm leading-7 text-slate-600">Developed with AI assistance by ONENESS TRANSPORT LLC. This free calculator uses transparent formulas and user-supplied assumptions. Estimates exclude taxes and unentered expenses, do not account for the true route or changing conditions, and are not freight quotes, payment entitlements, accounting, tax, legal or financial advice, or guarantees of earnings.</p>
