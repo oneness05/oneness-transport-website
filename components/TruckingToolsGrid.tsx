@@ -38,8 +38,9 @@ export const truckingTools: Tool[] = [
   },
   {
     name: "Trucking Fuel Cost Calculator",
-    description: "Estimate diesel consumption and trip expenses.",
+    description: "Estimate diesel, DEF, fuel discounts and trip fuel costs.",
     icon: Gauge,
+    href: "/tools/trucking-fuel-cost-calculator",
   },
   {
     name: "Truck Payment Calculator",
