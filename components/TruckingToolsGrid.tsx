@@ -44,8 +44,9 @@ export const truckingTools: Tool[] = [
   },
   {
     name: "Truck Payment Calculator",
-    description: "Estimate equipment financing payments.",
+    description: "Estimate truck and trailer payments, interest and payoff schedules.",
     icon: Wallet,
+    href: "/tools/truck-payment-calculator",
   },
 ];
 
