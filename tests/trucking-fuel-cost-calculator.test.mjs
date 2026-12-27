@@ -57,3 +57,37 @@ test('diesel scenarios change only diesel price; DEF and fees remain unchanged',
 test('zero trips per month gives zero projection without changing per-trip savings',()=>{
  const r=compareFuel(fuelExample,4,7.5,8.5,0).result;assert.ok(r.savings>0);close(r.monthlySavings,0);
 });
+
+import { calculateQuickFuel, convertQuickFuelValue, quickFuelExample } from '../lib/trucking-fuel-cost-calculator.ts';
+test('quick fuel uses distance, MPG and price, with optional round trip',()=>{
+ const r=calculateQuickFuel(quickFuelExample).result;
+ close(r.totalDistance,300);close(r.fuelVolume,12);close(r.fuelCost,42);close(r.costPerDistance,.14);
+ const round=calculateQuickFuel({...quickFuelExample,roundTrip:true}).result;
+ close(round.totalDistance,600);close(round.fuelVolume,24);close(round.fuelCost,84);close(round.costPerDistance,.14);
+});
+test('metric calculates liters per 100 km and dollars per liter',()=>{
+ const r=calculateQuickFuel({distance:500,efficiency:8,price:1.2,roundTrip:false,units:'metric'}).result;
+ close(r.fuelVolume,40);close(r.fuelCost,48);close(r.costPerDistance,.096);
+});
+test('switching US and metric preserves the physical estimate and is reversible',()=>{
+ const us=quickFuelExample;
+ const metric={...us,units:'metric'};
+ for(const field of ['distance','efficiency','price']){
+  metric[field]=convertQuickFuelValue(us[field],field,'us','metric');
+  close(convertQuickFuelValue(metric[field],field,'metric','us'),us[field]);
+ }
+ const r=calculateQuickFuel(metric).result;
+ close(r.fuelVolume,12*3.785411784);close(r.fuelCost,42);
+ close(r.totalDistance,300*1.609344);
+});
+test('zero distance and zero price produce valid consumption and no invalid ratio',()=>{
+ const r=calculateQuickFuel({...quickFuelExample,distance:0}).result;
+ close(r.fuelVolume,0);close(r.fuelCost,0);assert.equal(r.costPerDistance,null);
+ const free=calculateQuickFuel({...quickFuelExample,price:0}).result;
+ close(free.fuelVolume,12);close(free.fuelCost,0);close(free.costPerDistance,0);
+});
+test('invalid, blank, negative, non-finite or zero efficiency is rejected',()=>{
+ for(const patch of [{distance:NaN},{distance:-1},{efficiency:0},{efficiency:Infinity},{price:NaN},{price:-1},{units:'wrong'}]){
+  assert.equal(calculateQuickFuel({...quickFuelExample,...patch}).result,null);
+ }
+});

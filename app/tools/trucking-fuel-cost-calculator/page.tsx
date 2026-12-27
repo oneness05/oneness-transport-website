@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import QuickFuelCostCalculator from "@/components/tools/QuickFuelCostCalculator";
 import TruckingFuelCostCalculator from "@/components/tools/TruckingFuelCostCalculator";
 
 const siteUrl = "https://www.onenesstransport.com";
 const url = siteUrl + "/tools/trucking-fuel-cost-calculator";
-const title = "Free Trucking Fuel Cost Calculator – Diesel, MPG & DEF";
-const description = "Estimate semi-truck diesel gallons, total trip fuel cost, DEF, idling, fuel-card discounts and cost per mile. Compare MPG and fuel prices for free.";
+const title = "Fuel Cost Calculator – Gas, Diesel & Truck Trip Costs";
+const description = "Calculate gas or diesel costs for any trip from distance, MPG or L/100 km and fuel price. Includes round trips, cost per mile and a detailed semi-truck fuel calculator.";
 const image = "/images/texas-dry-van-carrier.webp";
 const imageAlt = "Illustration of a navy tractor pulling a white dry van on a Texas highway";
 export const metadata: Metadata = {
@@ -20,8 +21,8 @@ const structuredData = {
   "@graph": [
     {
       "@type": "WebApplication", "@id": url + "#calculator",
-      name: "Trucking Fuel Cost Calculator", url, description,
-      applicationCategory: "BusinessApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript",
+      name: "Fuel Cost Calculator", url, description,
+      applicationCategory: "UtilitiesApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript",
       isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       image: siteUrl + image, inLanguage: "en-US",
       publisher: { "@type": "Organization", "@id": siteUrl + "/#organization", name: "ONENESS TRANSPORT LLC", url: siteUrl },
@@ -31,13 +32,16 @@ const structuredData = {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
         { "@type": "ListItem", position: 2, name: "Tools", item: siteUrl + "/tools" },
-        { "@type": "ListItem", position: 3, name: "Trucking Fuel Cost Calculator", item: url },
+        { "@type": "ListItem", position: 3, name: "Fuel Cost Calculator", item: url },
       ],
     },
   ],
 };
 
 const faq = [
+  ["How do I calculate the fuel cost for a car trip?", "Divide the total trip distance in miles by your vehicle’s miles per US gallon, then multiply by the price per gallon. For metric inputs, multiply distance in kilometers by liters per 100 kilometers, divide by 100, and multiply by the price per liter. Enter your own fuel price; the calculator does not look up live prices."],
+  ["Can I calculate a round trip?", "Yes. Enter the one-way distance and select Round trip to double it. If your return journey is a different distance, enter the combined mileage with Round trip unchecked. The quick estimate assumes the same fuel economy and price throughout."],
+  ["Can I calculate gas and diesel costs for any vehicle?", "Yes. The quick estimate works for gasoline or diesel cars, SUVs, pickup trucks, vans and semi-trucks. For commercial trucks, open the detailed trucking calculator to include loaded and empty miles, separate idling, DEF and fuel discounts."],
   ["How much diesel does a semi-truck use on a trip?", "Divide loaded miles by loaded MPG, divide empty miles by empty MPG, and add the gallons for any idling not already counted. There is no single consumption figure for every truck or route. Use your own measured fuel economy and operating conditions."],
   ["How do I calculate diesel cost per mile?", "Multiply the estimated diesel gallons by your expected net diesel price, then divide the resulting cost by all miles traveled. This tool also shows fuel-related cost per mile with DEF and entered fees included. Rates are unavailable when the relevant mileage is zero."],
   ["Can I use the calculator with a fuel card?", "Yes. Enter the posted diesel price and your expected effective per-gallon discount. If the card quotes a net price, enter that price with a zero discount. Add applicable trip-level transaction fees separately, but do not include fees already built into the price. Confirm actual settlement prices and card terms."],
@@ -55,11 +59,31 @@ export default function Page() {
       <div className="relative mx-auto max-w-6xl">
         <nav aria-label="Breadcrumb" className="text-xs text-slate-300 sm:text-sm"><Link href="/" className="hover:text-orange-400">Home</Link><span aria-hidden="true" className="mx-2">/</span><Link href="/tools" className="hover:text-orange-400">Tools</Link><span aria-hidden="true" className="mx-2">/</span><span aria-current="page">Fuel cost calculator</span></nav>
         <p className="mt-5 text-xs font-bold uppercase tracking-wide text-orange-300 sm:text-sm">Free calculator · No signup</p>
-        <h1 className="mt-3 max-w-4xl text-3xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Trucking <span className="text-orange-400">Fuel Cost Calculator</span></h1>
-        <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-300 sm:text-lg sm:leading-8">Build a realistic trip fuel budget. Estimate diesel and DEF consumption, compare fuel prices and fuel economy, and see how fuel discounts affect your cost per mile.</p>
+        <h1 className="mt-3 max-w-4xl text-3xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Fuel Cost <span className="text-orange-400">Calculator</span></h1>
+        <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-300 sm:text-lg sm:leading-8">Estimate the gas or diesel cost of any trip in seconds. Enter distance, fuel economy and price for your car, SUV, pickup or semi-truck.</p>
       </div>
     </section>
-    <div className="relative -mt-5"><TruckingFuelCostCalculator/></div>
+    <div className="relative -mt-5 bg-slate-100 pb-10">
+      <QuickFuelCostCalculator/>
+      <details id="advanced-truck-fuel" className="group mx-auto mt-5 max-w-6xl scroll-mt-24 px-4 sm:px-6">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl border border-slate-300 bg-white p-4 font-bold text-slate-950 shadow-sm hover:border-orange-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 sm:p-6 [&::-webkit-details-marker]:hidden">
+          <span><span className="block text-base sm:text-xl">Advanced trucking fuel calculator</span><span className="mt-1 block text-xs font-normal leading-5 text-slate-600 sm:text-sm">Loaded and empty miles, idling, DEF, diesel discounts and fuel price comparisons.</span></span>
+          <span className="shrink-0 rounded-full bg-slate-100 px-3 py-2 text-xl font-black text-orange-700 group-open:rotate-180" aria-hidden="true">⌄</span>
+        </summary>
+        <div className="mt-4 -mx-4 sm:-mx-6"><TruckingFuelCostCalculator/></div>
+      </details>
+    </div>
+    <section className="px-5 pt-10 sm:pt-14" aria-labelledby="quick-how-heading">
+      <div className="mx-auto max-w-5xl">
+        <h2 id="quick-how-heading" className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">How to calculate fuel cost for a trip</h2>
+        <p className="mt-3 leading-7 text-slate-700">Find your total distance, actual vehicle fuel economy and expected price at the pump. The quick calculator estimates the fuel you will consume and the amount you will spend at that price. Use the metric option for kilometers and liters; fuel prices remain in US dollars.</p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><h3 className="font-black text-slate-950">Miles and US gallons</h3><p className="mt-2 font-semibold text-slate-800">Fuel cost = miles ÷ MPG × price per gallon</p></div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><h3 className="font-black text-slate-950">Kilometers and liters</h3><p className="mt-2 font-semibold text-slate-800">Fuel cost = km × L/100 km ÷ 100 × price per liter</p></div>
+        </div>
+        <p className="mt-4 leading-7 text-slate-700">For example, a 300-mile trip in a car averaging 25 MPG at an illustrative $3.50 per gallon uses 12 gallons and costs $42 one way. A return trip over the same distance would cost $84 at the same efficiency and price. Real fuel economy can change with traffic, speed, weather, towing and load weight.</p>
+      </div>
+    </section>
 
     <section className="px-5 py-12 sm:py-16" aria-labelledby="how-heading">
       <div className="mx-auto max-w-5xl">
@@ -97,7 +121,7 @@ export default function Page() {
       </div>
     </section>
     <section className="bg-slate-100 px-5 py-12 sm:py-16" aria-labelledby="faq-heading">
-      <div className="mx-auto max-w-5xl"><h2 id="faq-heading" className="text-3xl font-black text-slate-950">Trucking fuel cost questions</h2>
+      <div className="mx-auto max-w-5xl"><h2 id="faq-heading" className="text-3xl font-black text-slate-950">Fuel cost calculator questions</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">{faq.map(([question,answer])=><article key={question} className="rounded-2xl border border-slate-200 bg-white p-6"><h3 className="font-black text-slate-950">{question}</h3><p className="mt-3 leading-7 text-slate-600">{answer}</p></article>)}</div>
       </div>
     </section>

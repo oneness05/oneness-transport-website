@@ -84,3 +84,32 @@ export function fuelPriceScenarios(i: FuelInputs) {
   const prices = [...new Set([Math.max(0, current - 0.5), Math.max(0, current - 0.25), current, Math.min(1000, current + 0.25), Math.min(1000, current + 0.5)])].sort((a,b) => a-b);
   return prices.map(price => ({ price, totalCost: result.totalGallons * price + result.defCost + result.fees, current: price === current }));
 }
+
+// Quick trip estimator for any gasoline or diesel vehicle (US gallons).
+export type QuickFuelUnits = "us" | "metric";
+export type QuickFuelInputs = { distance: number; efficiency: number; price: number; roundTrip: boolean; units: QuickFuelUnits };
+export const quickFuelExample: QuickFuelInputs = { distance: 300, efficiency: 25, price: 3.5, roundTrip: false, units: "us" };
+const KM_PER_MILE = 1.609344;
+const LITERS_PER_GALLON = 3.785411784;
+const MPG_TO_L_PER_100KM = 100 * LITERS_PER_GALLON / KM_PER_MILE;
+
+export function calculateQuickFuel(i: QuickFuelInputs): Outcome<{
+  totalDistance: number; fuelVolume: number; fuelCost: number; costPerDistance: number | null;
+}> {
+  if (i.units !== "us" && i.units !== "metric") return invalid("Select US or metric units.");
+  if (!inRange(i.distance, 0, 10_000_000)) return invalid("Enter a valid trip distance of zero or more (up to 10,000,000).");
+  if (!inRange(i.efficiency, 0.001, 100_000)) return invalid("Enter a fuel economy greater than zero (0.001–100,000).");
+  if (!inRange(i.price, 0, 100_000)) return invalid("Enter a valid nonnegative fuel price (up to 100,000).");
+  const totalDistance = i.distance * (i.roundTrip ? 2 : 1);
+  const fuelVolume = i.units === "us" ? totalDistance / i.efficiency : totalDistance * i.efficiency / 100;
+  return { result: { totalDistance, fuelVolume, fuelCost: fuelVolume * i.price,
+    costPerDistance: totalDistance > 0 ? fuelVolume * i.price / totalDistance : null }, error: null };
+}
+
+export type QuickFuelField = "distance" | "efficiency" | "price";
+export function convertQuickFuelValue(value: number, field: QuickFuelField, from: QuickFuelUnits, to: QuickFuelUnits) {
+  if (from === to || !Number.isFinite(value) || value < 0) return value;
+  if (field === "efficiency") return value > 0 ? MPG_TO_L_PER_100KM / value : value;
+  if (field === "distance") return to === "metric" ? value * KM_PER_MILE : value / KM_PER_MILE;
+  return to === "metric" ? value / LITERS_PER_GALLON : value * LITERS_PER_GALLON;
+}
