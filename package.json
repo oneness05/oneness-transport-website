@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:calculator": "node --test tests/trucking-cost-calculator.test.mjs tests/trucking-trip-profit-calculator.test.mjs tests/fuel-surcharge-calculator.test.mjs tests/deadhead-cost-calculator.test.mjs tests/trucking-fuel-cost-calculator.test.mjs tests/truck-payment-calculator.test.mjs",
+    "test:calculator": "node --test tests/trucking-cost-calculator.test.mjs tests/trucking-trip-profit-calculator.test.mjs tests/fuel-surcharge-calculator.test.mjs tests/deadhead-cost-calculator.test.mjs tests/trucking-fuel-cost-calculator.test.mjs tests/truck-payment-calculator.test.mjs tests/diesel-prices.test.mjs",
     "test:content": "node --test tests/blog-catalog.test.mjs"
   },
   "dependencies": {
