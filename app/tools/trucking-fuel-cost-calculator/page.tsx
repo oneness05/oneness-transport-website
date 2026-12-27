@@ -111,6 +111,7 @@ export default function Page() {
             ["/tools/trucking-trip-profit-calculator","Trip profit calculator"],
             ["/tools/fuel-surcharge-calculator","Fuel surcharge calculator"],
             ["/tools/deadhead-cost-calculator","Deadhead cost calculator"],
+            ["/tools/truck-payment-calculator","Truck payment calculator"],
             ["/blog/owner-operator-fuel-card-comparison-2026","Fuel card comparison guide"],
           ].map(([href,label])=><Link key={href} href={href} className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-orange-800 hover:border-orange-600">{label}</Link>)}
         </div>
