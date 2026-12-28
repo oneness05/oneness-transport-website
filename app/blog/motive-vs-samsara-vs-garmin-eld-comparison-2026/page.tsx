@@ -7,11 +7,12 @@ const articleUrl =
 const articleImage =
   "https://www.onenesstransport.com/images/motive-samsara-garmin-eld-comparison-2026.webp";
 const publishedTime = "2026-09-09T15:55:00-05:00";
+const modifiedTime = "2026-12-28";
 
 export const metadata: Metadata = {
-  title: "Motive vs Samsara vs Garmin eLog: ELD Comparison (2026)",
+  title: "Samsara ELD vs Motive (KeepTruckin) vs Garmin eLog",
   description:
-    "Compare Motive, Samsara, and Garmin eLog for owner-operators: FMCSA registration, data transfer, pricing model, features, and buying questions.",
+    "Compare Samsara ELD, Motive (formerly KeepTruckin) and Garmin eLog: driver apps, FMCSA device IDs, inspection transfer, pricing and one-truck costs.",
   keywords: [
     "Motive vs Samsara vs Garmin eLog",
     "best ELD for owner operators 2026",
@@ -24,11 +25,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "article",
     url: articleUrl,
-    title: "Motive vs Samsara vs Garmin eLog: ELD Comparison for Owner-Operators",
+    title: "Samsara ELD vs Motive (KeepTruckin) vs Garmin eLog",
     description:
-      "A neutral comparison of three different ELD approaches: connected fleet platforms from Motive and Samsara, and Garmin's local, subscription-free eLog.",
+      "Compare Samsara ELD, Motive (formerly KeepTruckin) and Garmin eLog: driver apps, FMCSA device IDs, inspection transfer, pricing and one-truck costs.",
     publishedTime,
-    modifiedTime: publishedTime,
+    modifiedTime,
     authors: ["ONENESS TRANSPORT LLC"],
     images: [{
       url: articleImage,
@@ -39,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Motive vs Samsara vs Garmin eLog: 2026 ELD Comparison",
-    description: "Compare transfer methods, pricing models, workflows, and buying questions for a one-truck carrier.",
+    title: "Samsara ELD vs Motive (KeepTruckin) vs Garmin eLog",
+    description: "Compare Samsara ELD, Motive (formerly KeepTruckin) and Garmin eLog: driver apps, FMCSA device IDs, inspection transfer, pricing and one-truck costs.",
     images: [articleImage],
   },
 };
@@ -48,12 +49,12 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Motive vs Samsara vs Garmin eLog: ELD Comparison for Owner-Operators",
+  headline: "Samsara ELD vs Motive (KeepTruckin) vs Garmin eLog",
   description:
-    "A neutral 2026 comparison of Motive, Samsara, and Garmin eLog covering FMCSA registration, roadside data transfer, workflows, pricing models, and owner-operator buying questions.",
+    "Compare Samsara ELD, Motive (formerly KeepTruckin) and Garmin eLog: driver apps, FMCSA device IDs, inspection transfer, pricing and one-truck costs.",
   image: [articleImage],
   datePublished: publishedTime,
-  dateModified: publishedTime,
+  dateModified: modifiedTime,
   author: { "@type": "Organization", name: "ONENESS TRANSPORT LLC", url: "https://www.onenesstransport.com" },
   publisher: {
     "@type": "Organization",
@@ -91,15 +92,13 @@ export default function EldComparisonArticle() {
               <Link href="/blog" className="hover:text-orange-400">Blog</Link>
             </nav>
             <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-orange-400">ELD &amp; Carrier Technology</p>
-            <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Motive vs Samsara vs Garmin eLog: ELD Comparison for Owner-Operators
-            </h1>
+            <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Samsara ELD vs Motive (KeepTruckin) vs Garmin eLog</h1>
             <p className="mt-6 max-w-3xl text-xl leading-9 text-slate-300">
               Three FMCSA-listed options, three very different operating models. Compare transfer methods, workflows, pricing, and the questions a one-truck carrier should ask before signing.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-400">
               <span>By ONENESS TRANSPORT LLC</span><span aria-hidden="true">&middot;</span>
-              <time dateTime="2026-09-09">September 9, 2026</time><span aria-hidden="true">&middot;</span><span>12 min read</span>
+              <time dateTime="2026-09-09">September 9, 2026</time><span aria-hidden="true"> &middot; </span><span>Updated <time dateTime="2026-12-28">December 28, 2026</time></span><span aria-hidden="true">&middot;</span><span>12 min read</span>
             </div>
           </div>
         </header>
@@ -116,8 +115,15 @@ export default function EldComparisonArticle() {
               Choosing an electronic logging device is not simply a contest between brand names. Motive and Samsara sell connected platforms built around a vehicle gateway, driver app, cloud dashboard, and optional business tools. Garmin eLog takes a narrower approach: a local adapter and mobile app with no ongoing subscription advertised by Garmin. The right fit depends on whether the carrier needs only compliant logs or a broader operating system.
             </p>
             <p className="mt-6">
-              We reviewed current manufacturer information and the official <a href="https://eld.fmcsa.dot.gov/List" target="_blank" rel="noopener noreferrer" className={sourceClass}>FMCSA registered ELD list</a> on September 9, 2026. Registration means the manufacturer has self-certified that its device meets the technical specifications; FMCSA states that listing is not a federal endorsement. Confirm a device remains listed immediately before purchase and periodically afterward.
+              We reviewed current manufacturer information and the official <a href="https://eld.fmcsa.dot.gov/List" target="_blank" rel="noopener noreferrer" className={sourceClass}>FMCSA registered ELD list</a> on September 9, 2026, and verified the listed device identifiers and the manufacturer information linked below on December 28, 2026. Registration means the manufacturer has self-certified that its device meets the technical specifications; FMCSA states that listing is not a federal endorsement. Confirm a device remains listed immediately before purchase and periodically afterward.
             </p>
+
+            
+            <section className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:p-7"><h2 className="text-xl font-black text-slate-950">Samsara ELD vs KeepTruckin: what is the difference?</h2>
+              <p className="mt-3">KeepTruckin changed its brand to <a href="https://gomotive.com/blog/meet-motive/" className={sourceClass} target="_blank" rel="noopener noreferrer">Motive</a> in 2022. If you are searching for a Samsara e-log, compare Samsara ELD with Motive today, rather than treating KeepTruckin as another provider.</p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-white p-4"><h3 className="font-black text-slate-950">Samsara ELD</h3><p className="mt-2 text-sm">Driver App, Vehicle Gateway and a connected dashboard; web-service and email transfer. <a href="https://www.samsara.com/products/telematics/eld-compliance" className={sourceClass}>Official product page</a>.</p></div><div className="rounded-xl bg-white p-4"><h3 className="font-black text-slate-950">Motive ELD</h3><p className="mt-2 text-sm">Formerly KeepTruckin; Driver App and Vehicle Gateway. The app alone is an editable logbook, not the gateway-based ELD required when the mandate applies. <a href="https://gomotive.com/products/fleet-compliance/eld-compliance/eld-compliance/" className={sourceClass}>Official product page</a>.</p></div></div>
+              <p className="mt-4">Both require a quote for comparable contract costs. Garmin announced its eLog as a no-subscription device; confirm current availability, compatibility and support. Check the <a href="https://eld.fmcsa.dot.gov/List" className={sourceClass}>FMCSA list</a> for the exact model and software before purchase. The federal listing is not an endorsement.</p>
+              <p className="mt-3 text-sm text-slate-600">One-truck cost example: an illustrative $30 per month subscription totals $720 over 24 months before hardware or installation. Enter your own written quote, not this example, in the <Link href="/tools/trucking-cost-per-mile-calculator" className={sourceClass}>cost-per-mile calculator</Link>.</p></section>
 
             <section className="mt-10 overflow-hidden rounded-2xl border border-slate-200">
               <div className="bg-slate-950 px-6 py-4 text-white"><h2 className="text-xl font-black">At-a-glance ELD comparison</h2></div>
@@ -139,7 +145,7 @@ export default function EldComparisonArticle() {
                 The federal list identifies Motive ELD under registration ID <strong>MOTIVE</strong>, Samsara ELD under <strong>SAMELD</strong>, and Garmin eLog under <strong>GE1I01/GE1A01</strong>. Motive and Samsara use telematics transfer through web services and email. Garmin uses local USB and Bluetooth transfer. Each approach can support roadside inspection when installed and operated correctly, but the driver workflow is different.
               </p>
               <p className="mt-5">
-                A listing does not verify service quality, contract value, hardware life, or compatibility with every truck. It also does not protect a carrier if the device is later revoked. FMCSA advises carriers using a removed device to replace it within the announced transition period. Keep a fallback process and review our <Link href="/blog/fmcsa-revoked-elds-october-2026-deadline" className={sourceClass}>revoked-ELD replacement checklist</Link>.
+                A listing does not verify service quality, contract value, hardware life, or compatibility with every truck. It also does not protect a carrier if the device is later revoked. FMCSA advises carriers using a removed device to replace it within the announced transition period. Keep a fallback process and review our <Link href="/blog/fmcsa-revoked-10-elds-february-2027-deadline" className={sourceClass}>revoked-ELD replacement checklist</Link>.
               </p>
             </Section>
 
@@ -209,7 +215,7 @@ export default function EldComparisonArticle() {
                 For professional dry-van freight service with ONENESS TRANSPORT LLC, call <a href="tel:+15123633649" className="font-bold text-orange-400 hover:text-orange-300">512-363-3649</a> or email <a href="mailto:dispatch@onenesstransport.com" className="font-bold text-orange-400 hover:text-orange-300">dispatch@onenesstransport.com</a>.
               </p>
               <p className="mt-5 text-sm leading-7 text-slate-400">
-                Information reviewed September 9, 2026. ONENESS TRANSPORT has no paid relationship with the vendors discussed. Vendor names identify products only. Features, prices, availability, terms, and federal registration can change. This article is general information, not legal, compliance, tax, or purchasing advice.
+                Originally reviewed September 9, 2026; device identifiers, product descriptions and rebrand information checked again December 28, 2026. ONENESS TRANSPORT has no paid relationship with the vendors discussed. Vendor names identify products only. Features, prices, availability, terms, and federal registration can change. This article is general information, not legal, compliance, tax, or purchasing advice.
               </p>
             </section>
           </div>
