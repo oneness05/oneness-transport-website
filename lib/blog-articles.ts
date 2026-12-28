@@ -11,6 +11,18 @@ export type BlogArticle = {
   alt: string;
 };
 
+// Editorial candidate. Set the actual publication date and move into blogArticles only after review.
+export const dataQsDraft: BlogArticle = {
+  "href": "/blog/fmcsa-dataqs-roadside-inspection-correction",
+  "title": "FMCSA DataQs: How to Request a Roadside Inspection Correction",
+  "description": "Learn how to identify a roadside inspection error, build a DataQs evidence packet and track state review and appeal deadlines.",
+  "category": "Roadside Inspection Records",
+  "publishedDate": "",
+  "readTime": "6 min read",
+  "image": "/images/fmcsa-dataqs-roadside-inspection-correction.webp",
+  "alt": "Illustration of a dispatcher comparing inspection records with a parked tractor and dry van outside"
+};
+
 export const blogArticles: readonly BlogArticle[] = [
   {
     "href": "/blog/fmcsa-broker-transparency-proposed-rule",

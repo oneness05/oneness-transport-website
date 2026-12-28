@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { newestArticles } from "@/lib/blog-articles";
+import { dataQsDraft, newestArticles } from "@/lib/blog-articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.onenesstransport.com";
@@ -15,7 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latestPublished = latestArticle ? new Date(latestArticle.publishedDate + "T00:00:00-06:00") : homeRedesign;
   const homeLastModified = new Date(Math.max(homeRedesign.getTime(), latestPublished.getTime()));
 
+  // Keep the candidate out of the sitemap until it is in the published catalog.
+  const dataQs = newestArticles().find((article) => article.href === dataQsDraft.href);
+
   return [
+    ...(dataQs ? [{ url: baseUrl + dataQs.href, lastModified: new Date(dataQs.publishedDate + "T00:00:00-06:00") }] : []),
     { url: baseUrl, lastModified: homeLastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified, changeFrequency: "yearly", priority: 0.7 },
