@@ -5,28 +5,29 @@ import Link from "next/link";
 const articleUrl = "https://www.onenesstransport.com/blog/truck-axle-weight-limits-load-distribution-guide";
 const articleImage = "https://www.onenesstransport.com/images/truck-axle-weight-limits-load-distribution-2026.webp";
 const publishedTime = "2026-09-16T15:51:00-05:00";
+const modifiedTime = "2026-12-28";
 
 export const metadata: Metadata = {
-  title: "Truck Axle Weight Limits & Load Distribution Guide",
-  description: "Understand federal truck axle limits, Bridge Formula basics, scale tickets, sliding tandems, fifth-wheel adjustments, and dry-van load distribution.",
+  title: "Truck Axle Weight Limits: Steer, Drive & Trailer Axles",
+  description: "Understand 80,000 lb gross, 20,000 lb single and 34,000 lb tandem federal Interstate limits, Bridge Formula, steer ratings and reading a truck scale ticket.",
   keywords: ["truck axle weight limits", "dry van load distribution", "steer drive trailer axle weights", "Federal Bridge Formula", "sliding trailer tandems", "truck scale ticket"],
   authors: [{ name: "ONENESS TRANSPORT LLC" }],
   alternates: { canonical: articleUrl },
   openGraph: {
     type: "article", url: articleUrl,
-    title: "Truck Axle Weight Limits and Load Distribution Guide",
-    description: "A practical guide to federal limits, scale tickets, axle spacing, tandem adjustments, and reweigh decisions for dry-van carriers.",
-    publishedTime, modifiedTime: publishedTime, authors: ["ONENESS TRANSPORT LLC"],
+    title: "Truck Axle Weight Limits: Steer, Drive & Trailer Axles",
+    description: "Understand 80,000 lb gross, 20,000 lb single and 34,000 lb tandem federal Interstate limits, Bridge Formula, steer ratings and reading a truck scale ticket.",
+    publishedTime, modifiedTime, authors: ["ONENESS TRANSPORT LLC"],
     images: [{ url: articleImage, width: 1672, height: 941, alt: "Dark blue sleeper tractor and white dry van positioned on a multi-platform truck scale with axle-group graphics" }],
   },
-  twitter: { card: "summary_large_image", title: "Truck Axle Weight and Load Distribution Guide", description: "Read a scale ticket, understand federal limits, and adjust a five-axle dry van safely.", images: [articleImage] },
+  twitter: { card: "summary_large_image", title: "Truck Axle Weight Limits: Steer, Drive & Trailer Axles", description: "Understand 80,000 lb gross, 20,000 lb single and 34,000 lb tandem federal Interstate limits, Bridge Formula, steer ratings and reading a truck scale ticket.", images: [articleImage] },
 };
 
 const articleJsonLd = {
   "@context": "https://schema.org", "@type": "Article",
-  headline: "Truck Axle Weight Limits and Load Distribution Guide",
-  description: "A practical guide for dry-van drivers and small carriers on federal weight limits, scale tickets, load distribution, and axle adjustments.",
-  image: [articleImage], datePublished: publishedTime, dateModified: publishedTime,
+  headline: "Truck Axle Weight Limits: Steer, Drive & Trailer Axles",
+  description: "Understand 80,000 lb gross, 20,000 lb single and 34,000 lb tandem federal Interstate limits, Bridge Formula, steer ratings and reading a truck scale ticket.",
+  image: [articleImage], datePublished: publishedTime, dateModified: modifiedTime,
   author: { "@type": "Organization", name: "ONENESS TRANSPORT LLC", url: "https://www.onenesstransport.com" },
   publisher: { "@type": "Organization", name: "ONENESS TRANSPORT LLC", logo: { "@type": "ImageObject", url: "https://www.onenesstransport.com/logos/logo-header.png" } },
   mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
@@ -52,9 +53,9 @@ export default function TruckAxleWeightArticle() {
         <header className="bg-slate-950 px-5 pb-16 pt-12 text-white lg:pb-20 lg:pt-16"><div className="mx-auto max-w-4xl">
           <nav aria-label="Breadcrumb" className="text-sm text-slate-400"><Link href="/" className="hover:text-orange-400">Home</Link><span className="mx-2" aria-hidden="true">/</span><Link href="/blog" className="hover:text-orange-400">Blog</Link></nav>
           <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-orange-400">Dry Van Equipment &amp; Compliance</p>
-          <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Truck Axle Weight Limits and Load Distribution Guide</h1>
+          <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Truck Axle Weight Limits: Steer, Drive &amp; Trailer Axles</h1>
           <p className="mt-6 max-w-3xl text-xl leading-9 text-slate-300">An 80,000-pound gross weight does not make a load legal by itself. Every axle group, spacing measurement, equipment rating, and route restriction still matters.</p>
-          <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-400"><span>By ONENESS TRANSPORT LLC</span><span aria-hidden="true">&middot;</span><time dateTime="2026-09-16">September 16, 2026</time><span aria-hidden="true">&middot;</span><span>12 min read</span></div>
+          <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-400"><span>By ONENESS TRANSPORT LLC</span><span aria-hidden="true">&middot;</span><time dateTime="2026-09-16">September 16, 2026</time><span aria-hidden="true"> &middot; </span><span>Updated <time dateTime="2026-12-28">December 28, 2026</time></span><span aria-hidden="true">&middot;</span><span>12 min read</span></div>
         </div></header>
 
         <div className="mx-auto -mt-8 max-w-6xl px-5"><div className="relative aspect-[16/9] overflow-hidden rounded-3xl border-4 border-white shadow-2xl"><Image src="/images/truck-axle-weight-limits-load-distribution-2026.webp" alt="Dark blue sleeper tractor and white dry van positioned on a multi-platform truck scale with axle-group graphics" fill priority sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" /></div></div>
@@ -63,6 +64,12 @@ export default function TruckAxleWeightArticle() {
           <div className="min-w-0 text-[1.0625rem] leading-8 text-slate-700">
             <p className="text-xl leading-9">A scale ticket separates a tractor-trailer&apos;s weight into steer, drive, and trailer axle groups. The total may look acceptable while one tandem is overweight, or the axle groups may look acceptable while axle spacing fails the Federal Bridge Formula. The reliable workflow is to know the applicable route limits, scale the complete combination, correct the distribution, secure the cargo, and reweigh.</p>
             <p className="mt-6">This article covers a common five-axle tractor and 53-foot dry van in ordinary operation. It is general information, not legal advice or a permit determination. State and local limits, posted bridges, load-zoned roads, tire and axle ratings, registration, permits, commodity exceptions, and specific equipment can impose different or lower limits.</p>
+
+            
+            <section className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:p-7"><h2 className="text-xl font-black text-slate-950">Truck axle weight limits at a glance</h2>
+              <p className="mt-3">For ordinary Interstate operation, FHWA lists 80,000 lb gross, 20,000 lb on a single axle and 34,000 lb on a tandem. The Bridge Formula, state and local laws, posted restrictions and equipment ratings can require lower weights. A common five-axle planning pattern of 12,000 steer / 34,000 drive / 34,000 trailer is not a universal legal rule.</p>
+              <div className="mt-4 grid grid-cols-3 gap-2 text-center"><div className="rounded-xl bg-white p-3"><p className="text-xs font-bold">Steer example</p><p className="text-lg font-black text-slate-950">12,000</p><p className="text-xs">lb</p></div><div className="rounded-xl bg-white p-3"><p className="text-xs font-bold">Drive example</p><p className="text-lg font-black text-slate-950">34,000</p><p className="text-xs">lb</p></div><div className="rounded-xl bg-white p-3"><p className="text-xs font-bold">Trailer example</p><p className="text-lg font-black text-slate-950">34,000</p><p className="text-xs">lb</p></div></div>
+              <p className="mt-3 text-sm text-slate-600">Illustrative scale-ticket distribution only, not permission to operate. Check actual loaded weight, axle spacing, tires, ratings and route before dispatch. Source: <a href="https://ops.fhwa.dot.gov/freight/sw/permit_report/index.htm" className={sourceClass} target="_blank" rel="noopener noreferrer">FHWA federal weight guidance</a>.</p></section>
 
             <section className="mt-10 overflow-hidden rounded-2xl border border-slate-200"><div className="bg-slate-950 px-6 py-4 text-white"><h2 className="text-xl font-black">Federal Interstate starting points</h2></div><div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm"><thead className="bg-slate-100 text-slate-950"><tr><th className="px-5 py-4">Measure</th><th className="px-5 py-4">General federal maximum</th><th className="px-5 py-4">Important qualification</th></tr></thead><tbody className="divide-y divide-slate-200">
               <Row measure="Gross vehicle weight" limit="80,000 lb" note="Bridge Formula or another applicable rule may require less" />
@@ -126,7 +133,7 @@ export default function TruckAxleWeightArticle() {
 
             <Section title="Official sources">
               <ul className="mt-5 space-y-3"><li><a href="https://ops.fhwa.dot.gov/Freight/publications/brdg_frm_wghts/index.htm" target="_blank" rel="noopener noreferrer" className={sourceClass}>FHWA Bridge Formula Weights</a> — federal Interstate axle, tandem, gross, spacing, and axle-group guidance.</li><li><a href="https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658/section-658.17" target="_blank" rel="noopener noreferrer" className={sourceClass}>23 CFR §658.17</a> — federal weight regulation.</li><li><a href="https://www.txdmv.gov/motor-carriers/oversize-overweight-permits/texas-size-weight-limits" target="_blank" rel="noopener noreferrer" className={sourceClass}>Texas Size and Weight Limits</a> — Texas legal limits, permissible-weight resources, permits, and exceptions.</li><li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-A/section-392.9" target="_blank" rel="noopener noreferrer" className={sourceClass}>49 CFR §392.9</a> — cargo inspection and securement responsibilities.</li></ul>
-              <p className="mt-5 text-sm text-slate-500">Sources and regulations reviewed September 16, 2026. Verify current requirements for the specific vehicle, load, permit, and route before movement.</p>
+              <p className="mt-5 text-sm text-slate-500">Originally reviewed September 16, 2026; federal Interstate starting limits checked against FHWA guidance on December 28, 2026. Verify current requirements for the specific vehicle, load, permit, and route before movement.</p>
             </Section>
           </div>
 
