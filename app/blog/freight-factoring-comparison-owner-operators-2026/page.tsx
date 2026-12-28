@@ -5,28 +5,29 @@ import Link from "next/link";
 const articleUrl = "https://www.onenesstransport.com/blog/freight-factoring-comparison-owner-operators-2026";
 const articleImage = "https://www.onenesstransport.com/images/freight-factoring-comparison-2026.webp";
 const publishedTime = "2026-09-02T16:02:00-05:00";
+const modifiedTime = "2026-12-28";
 
 export const metadata: Metadata = {
-  title: "Outgo vs RTS vs OTR vs Triumph: Factoring Comparison",
-  description: "Compare Outgo, RTS Financial, OTR Solutions, and Triumph freight factoring for owner-operators: rates, funding, recourse, reserves, and contracts.",
+  title: "Triumph vs Outgo vs RTS vs OTR: Freight Factoring Comparison",
+  description: "Compare freight factoring for small carriers: Triumph vs Outgo, RTS and OTR Solutions, fees, recourse, funding timing and payment versus factoring.",
   keywords: ["freight factoring comparison 2026", "best factoring company for owner operators", "Outgo vs RTS", "OTR Solutions vs Triumph factoring", "trucking factoring rates"],
   authors: [{ name: "ONENESS TRANSPORT LLC" }],
   alternates: { canonical: articleUrl },
   openGraph: {
     type: "article", url: articleUrl,
-    title: "Outgo vs RTS vs OTR vs Triumph: Freight Factoring Comparison",
-    description: "A neutral, source-linked comparison of public pricing, funding claims, recourse language, reserves, and contract questions for small carriers.",
-    publishedTime, modifiedTime: publishedTime, authors: ["ONENESS TRANSPORT LLC"],
+    title: "Triumph vs Outgo vs RTS vs OTR: Freight Factoring Comparison",
+    description: "Compare freight factoring for small carriers: Triumph vs Outgo, RTS and OTR Solutions, fees, recourse, funding timing and payment versus factoring.",
+    publishedTime, modifiedTime, authors: ["ONENESS TRANSPORT LLC"],
     images: [{ url: articleImage, width: 1672, height: 941, alt: "Dry van carrier comparing four unlabeled freight factoring offers, funding timelines, and invoice costs" }],
   },
-  twitter: { card: "summary_large_image", title: "Outgo vs RTS vs OTR vs Triumph Factoring", description: "Compare current public factoring rates, funding claims, recourse terms, reserves, and contract questions.", images: [articleImage] },
+  twitter: { card: "summary_large_image", title: "Triumph vs Outgo vs RTS vs OTR: Freight Factoring Comparison", description: "Compare freight factoring for small carriers: Triumph vs Outgo, RTS and OTR Solutions, fees, recourse, funding timing and payment versus factoring.", images: [articleImage] },
 };
 
 const articleJsonLd = {
   "@context": "https://schema.org", "@type": "Article",
-  headline: "Outgo vs RTS vs OTR vs Triumph: Freight Factoring Comparison for Owner-Operators",
-  description: "A neutral comparison of four freight factoring providers using their official public pricing, funding, recourse, reserve, and contract information.",
-  image: [articleImage], datePublished: publishedTime, dateModified: publishedTime,
+  headline: "Triumph vs Outgo vs RTS vs OTR: Freight Factoring Comparison",
+  description: "Compare freight factoring for small carriers: Triumph vs Outgo, RTS and OTR Solutions, fees, recourse, funding timing and payment versus factoring.",
+  image: [articleImage], datePublished: publishedTime, dateModified: modifiedTime,
   author: { "@type": "Organization", name: "ONENESS TRANSPORT LLC", url: "https://www.onenesstransport.com" },
   publisher: { "@type": "Organization", name: "ONENESS TRANSPORT LLC", logo: { "@type": "ImageObject", url: "https://www.onenesstransport.com/logos/logo-header.png" } },
   mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
@@ -53,9 +54,9 @@ export default function FreightFactoringComparisonArticle() {
           <div className="mx-auto max-w-4xl">
             <nav aria-label="Breadcrumb" className="text-sm text-slate-400"><Link href="/" className="hover:text-orange-400">Home</Link><span className="mx-2" aria-hidden="true">/</span><Link href="/blog" className="hover:text-orange-400">Blog</Link></nav>
             <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-orange-400">Factoring &amp; Carrier Cash Flow</p>
-            <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Outgo vs RTS vs OTR vs Triumph: Freight Factoring Comparison</h1>
+            <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Triumph vs Outgo vs RTS vs OTR: Freight Factoring Comparison</h1>
             <p className="mt-6 max-w-3xl text-xl leading-9 text-slate-300">Compare public rates, funding claims, recourse language, reserves, and contract terms before assigning your freight invoices.</p>
-            <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-400"><span>By ONENESS TRANSPORT LLC</span><span aria-hidden="true">&middot;</span><time dateTime="2026-09-02">September 2, 2026</time><span aria-hidden="true">&middot;</span><span>11 min read</span></div>
+            <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-400"><span>By ONENESS TRANSPORT LLC</span><span aria-hidden="true">&middot;</span><time dateTime="2026-09-02">September 2, 2026</time><span aria-hidden="true"> &middot; </span><span>Updated <time dateTime="2026-12-28">December 28, 2026</time></span><span aria-hidden="true">&middot;</span><span>11 min read</span></div>
           </div>
         </header>
 
@@ -64,7 +65,13 @@ export default function FreightFactoringComparisonArticle() {
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0 text-[1.0625rem] leading-8 text-slate-700">
             <p className="text-xl leading-9">Freight factoring converts an approved invoice into faster cash, but the advertised rate is only one part of the decision. Recourse, broker approval, reserve handling, transfer fees, contract length, termination, and funding cutoffs can change the real cost and risk for a one-truck carrier.</p>
-            <p className="mt-6">This comparison uses provider pages reviewed September 2, 2026. It is not a ranking. Outgo is the only provider in this group that publishes a complete base-rate tier on the page reviewed; RTS, OTR Solutions, and Triumph require an individualized quote. Always use the signed agreement—not this article or a sales page—to determine your obligations.</p>
+            <p className="mt-6">This comparison uses provider pages originally reviewed September 2, 2026; the public rate and funding pages linked below were rechecked December 28, 2026. It is not a ranking. Outgo is the only provider in this group that publishes a complete base-rate tier on the page reviewed; RTS, OTR Solutions, and Triumph require an individualized quote. Always use the signed agreement—not this article or a sales page—to determine your obligations.</p>
+
+            
+            <section className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:p-7"><h2 className="text-xl font-black text-slate-950">Triumph vs Loop vs Outgo: compare the right service</h2>
+              <p className="mt-3">Freight audit and payment is not the same as carrier factoring. <a href="https://help.loop.com/articles/9323159963" className={linkClass} target="_blank" rel="noopener noreferrer">Loop’s payments documentation</a> describes auditing freight invoices, resolving review items and paying carriers. <a href="https://triumph.io/solutions/factoring/" className={linkClass} target="_blank" rel="noopener noreferrer">Triumph’s factoring service</a> and <a href="https://outgo.dat.com/rates" className={linkClass} target="_blank" rel="noopener noreferrer">Outgo’s factoring rate page</a> address faster access to cash from carrier invoices. These descriptions cover different workflows, not interchangeable products.</p>
+              <p className="mt-3">If you are a one-truck carrier, start with a factoring quote: who owns the receivable, does the broker qualify, what is the total fee, how quickly is cash actually usable, and which nonpayment events are covered? A shipper or broker seeking audit and payment automation needs a separate procurement comparison. We do not rank these services as a single category.</p>
+              <p className="mt-3 text-sm text-slate-600">Illustrative comparison: 2.5% of a $2,000 invoice is $50 before other fees; 3% is $60. A $15 transfer fee would change the net comparison. Neither percentage is a promised offer. Use our <Link href="/tools/trucking-trip-profit-calculator" className={linkClass}>trip profit calculator</Link> to include factoring in load economics.</p></section>
 
             <section className="mt-10 overflow-hidden rounded-2xl border border-slate-200">
               <div className="bg-slate-950 px-6 py-4 text-white"><h2 className="text-xl font-black">Current public comparison</h2></div>
@@ -144,7 +151,7 @@ export default function FreightFactoringComparisonArticle() {
               <h2 className="text-2xl font-black">Practical takeaway for a one-truck carrier</h2>
               <p className="mt-4 leading-8 text-slate-300">Choose from the contract outward, not the advertisement inward. Compare one real invoice, one real broker, and one real transfer method. Understand the non-recourse trigger, every chargeback path, the exit process, and when your reserve becomes available. Faster cash is useful only when the total cost and obligations fit the lane&apos;s margin.</p>
               <p className="mt-5 leading-8 text-slate-300">For dry-van freight service with ONENESS TRANSPORT LLC, call <a href="tel:+15123633649" className="font-bold text-orange-400 hover:text-orange-300">512-363-3649</a> or email <a href="mailto:dispatch@onenesstransport.com" className="font-bold text-orange-400 hover:text-orange-300">dispatch@onenesstransport.com</a>.</p>
-              <p className="mt-5 text-sm leading-7 text-slate-400">Information and public terms were reviewed September 2, 2026. Provider terms can change and approval is not guaranteed. This article is general business information, not legal, tax, lending, banking, or financial advice. ONENESS TRANSPORT has no paid relationship with the providers compared.</p>
+              <p className="mt-5 text-sm leading-7 text-slate-400">Originally reviewed September 2, 2026; selected public provider pages rechecked December 28, 2026. Provider terms can change and approval is not guaranteed. This article is general business information, not legal, tax, lending, banking, or financial advice. ONENESS TRANSPORT has no paid relationship with the providers compared.</p>
             </section>
           </div>
 
