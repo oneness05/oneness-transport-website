@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const taxGuidePublished = new Date("2026-12-23T15:00:00-06:00");
 
   const brokerGuidePublished = new Date("2026-12-25T15:00:00-06:00");
+  const editorialRefresh = new Date("2026-12-28T00:00:00-06:00");
 
   const homeRedesign = new Date("2026-12-27T00:00:00-06:00");
   const latestArticle = newestArticles()[0];
@@ -20,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/about`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: `${baseUrl}/broker-setup`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "yearly", priority: 0.8 },
-    { url: `${baseUrl}/blog`, lastModified: brokerGuidePublished, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/blog`, lastModified: editorialRefresh, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/diesel-prices`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/tools`, lastModified: new Date("2026-12-27T00:00:00-06:00"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/tools/trucking-cost-per-mile-calculator`, lastModified: new Date("2026-12-27T00:00:00-06:00"), changeFrequency: "monthly", priority: 0.8 },
@@ -99,13 +100,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/how-to-calculate-trucking-fuel-surcharge`,
-      lastModified,
+      lastModified: editorialRefresh,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/blog/truck-axle-weight-limits-load-distribution-guide`,
-      lastModified,
+      lastModified: editorialRefresh,
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -147,7 +148,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/motive-vs-samsara-vs-garmin-eld-comparison-2026`,
-      lastModified,
+      lastModified: editorialRefresh,
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -177,7 +178,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/freight-factoring-comparison-owner-operators-2026`,
-      lastModified,
+      lastModified: editorialRefresh,
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -201,7 +202,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/owner-operator-fuel-card-comparison-2026`,
-      lastModified,
+      lastModified: editorialRefresh,
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -225,7 +226,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/california-non-domiciled-cdl-crash-data`,
-      lastModified,
+      lastModified: editorialRefresh,
       changeFrequency: "monthly",
       priority: 0.9,
     },

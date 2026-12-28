@@ -8,9 +8,9 @@ const articleImage =
   "https://www.onenesstransport.com/images/california-non-domiciled-cdl-court-case.png";
 
 export const metadata: Metadata = {
-  title: "California Non-Domiciled CDL Crash Data: What It Shows",
+  title: "California Non-Domiciled CDL Crash Data (2022–2024) Explained",
   description:
-    "California reports lower 2022–2024 crash involvement among temporary-resident CDL holders. See the figures, limits, FMCSA rule, and court status.",
+    "An August 2026 review of California’s reported 2022–2024 CDL crash involvement figures, study limitations and the FMCSA court challenge at that time.",
   keywords: [
     "California non-domiciled CDL crash data",
     "FMCSA non-domiciled CDL rule",
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "article",
     url: articleUrl,
-    title: "California Non-Domiciled CDL Crash Data: What It Shows",
+    title: "California Non-Domiciled CDL Crash Data (2022–2024) Explained",
     description:
-      "A point-by-point review of California's crash analysis, FMCSA's licensing concerns, and the ongoing federal court challenge.",
+      "An August 2026 review of California’s reported 2022–2024 CDL crash involvement figures, study limitations and the FMCSA court challenge at that time.",
     publishedTime: "2026-08-16T15:00:00-05:00",
-    modifiedTime: "2026-08-16T15:00:00-05:00",
+    modifiedTime: "2026-12-28",
     authors: ["ONENESS TRANSPORT LLC"],
     images: [
       {
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "California Non-Domiciled CDL Crash Data: What It Shows",
+    title: "California Non-Domiciled CDL Crash Data (2022–2024) Explained",
     description:
-      "The numbers, their limits, FMCSA's rule, and the court case—explained point by point.",
+      "An August 2026 review of California’s reported 2022–2024 CDL crash involvement figures, study limitations and the FMCSA court challenge at that time.",
     images: [articleImage],
   },
 };
@@ -50,12 +50,12 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
-  headline: "California Non-Domiciled CDL Crash Data: What It Shows",
+  headline: "California Non-Domiciled CDL Crash Data (2022–2024) Explained",
   description:
-    "A point-by-point review of California's 2022–2024 CDL crash analysis, the limits of the data, FMCSA's final rule, and the pending federal court challenge.",
+    "An August 2026 review of California’s reported 2022–2024 CDL crash involvement figures, study limitations and the FMCSA court challenge at that time.",
   image: [articleImage],
   datePublished: "2026-08-16T15:00:00-05:00",
-  dateModified: "2026-08-16T15:00:00-05:00",
+  dateModified: "2026-12-28",
   author: {
     "@type": "Organization",
     name: "ONENESS TRANSPORT LLC",
@@ -127,17 +127,15 @@ export default function CaliforniaNonDomiciledCdlArticle() {
             <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-orange-400">
               Trucking Regulation News
             </p>
-            <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              California Says Non-Domiciled CDL Holders Had Lower Crash Rates
-            </h1>
+            <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">California Non-Domiciled CDL Crash Data (2022–2024) Explained</h1>
             <p className="mt-6 max-w-3xl text-xl leading-9 text-slate-300">
               What California&apos;s 2022–2024 figures show, what they do not prove,
-              why FMCSA still tightened the rules, and where the court fight stands.
+              why FMCSA tightened the rules, and the court dispute as reported in August 2026.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-400">
               <span>By ONENESS TRANSPORT LLC</span>
               <span aria-hidden="true">&middot;</span>
-              <time dateTime="2026-08-16">August 16, 2026</time>
+              <time dateTime="2026-08-16">August 16, 2026</time><span aria-hidden="true"> &middot; </span><span>Updated <time dateTime="2026-12-28">December 28, 2026</time></span>
               <span aria-hidden="true">&middot;</span>
               <span>9 min read</span>
             </div>
@@ -173,6 +171,10 @@ export default function CaliforniaNonDomiciledCdlArticle() {
               crash totals. Here is the issue point by point.
             </p>
 
+            
+            <section className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:p-7"><h2 className="text-xl font-black text-slate-950">Historical analysis — check current licensing status separately</h2>
+              <p className="mt-3">The story below was first published August 16, 2026. This December 28 update clarifies the time scope, not a new court ruling or fresh crash study. The reported comparison uses crashes per licensed driver, not exposure-adjusted crash rates. It cannot establish an individual driver’s safety or credential eligibility. For new court orders, check the <a href="https://media.cadc.uscourts.gov/orders/bydate/recent" className={linkClass}>D.C. Circuit’s official orders</a>; for driving eligibility, consult the <a href="https://www.dmv.ca.gov/portal/important-changes-to-limited-term-legal-presence-cdl-requirements/" className={linkClass}>California DMV’s current guidance</a> and appropriate professional advice.</p></section>
+
             <section className="mt-10 rounded-2xl border border-orange-200 bg-orange-50 p-6 sm:p-8">
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-700">
                 The short version
@@ -182,7 +184,7 @@ export default function CaliforniaNonDomiciledCdlArticle() {
                 <Bullet>It reported about 20% fewer crashes and about 25% fewer fatal-crash involvements per licensed driver for temporary legal residents.</Bullet>
                 <Bullet>The study was not adjusted for miles driven and does not by itself establish who caused each crash.</Bullet>
                 <Bullet>FMCSA&apos;s final rule focuses on foreign driving-history checks, document verification, state compliance, and uniform issuance rules.</Bullet>
-                <Bullet>The rule remains in effect while a federal appeals court considers a challenge; oral argument is scheduled for September 15, 2026.</Bullet>
+                <Bullet>At original publication on August 16, 2026, the rule remained in effect and oral argument was scheduled for September 15, 2026. This is not a current case-status claim.</Bullet>
               </ul>
             </section>
 
@@ -322,9 +324,9 @@ export default function CaliforniaNonDomiciledCdlArticle() {
               </p>
             </ArticleSection>
 
-            <ArticleSection number="5" title="Where the federal court case stands">
+            <ArticleSection number="5" title="Where the federal court case stood in August 2026">
               <p>
-                The final rule is being challenged in <em>Rivera Lujan v. FMCSA</em>,
+                At original publication, the final rule was being challenged in <em>Rivera Lujan v. FMCSA</em>,
                 D.C. Circuit No. 26-1032, consolidated with{" "}
                 <em>King County v. FMCSA</em>, No. 26-1046. On May 5, 2026, a divided
                 panel denied emergency requests to pause the final rule and expedited
@@ -350,28 +352,26 @@ export default function CaliforniaNonDomiciledCdlArticle() {
                 >
                   official state attorney general update
                 </a>{" "}
-                reports that oral argument is scheduled for September 15, 2026.
+                reported that oral argument was scheduled for September 15, 2026.
               </p>
               <p className="mt-5">
                 The challengers argue, among other things, that the rule exceeds the
                 agency&apos;s authority and is inadequately justified. FMCSA defends the
                 rule as a permissible effort to create uniform eligibility and vetting
-                standards. Until the court issues a merits decision, neither position
-                should be described as the final legal outcome.
+                standards. The August 2026 procedural snapshot should not be treated as the final legal outcome.
               </p>
             </ArticleSection>
 
-            <ArticleSection number="6" title="What is happening in California now">
+            <ArticleSection number="6" title="California licensing restrictions as reported in August 2026">
               <p>
-                California DMV says it is not currently issuing non-domiciled CLPs or
+                At the time of reporting, California DMV said it was not issuing non-domiciled CLPs or
                 CDLs because of an FMCSA directive. The agency has notified some drivers
                 that credentials issued with expiration dates beyond their legal-presence
                 documents would be canceled.
               </p>
               <p className="mt-5">
-                The DMV says an affected person may reapply, but a non-domiciled CDL
-                application will be placed on hold while issuance remains paused.
-                Eligible applicants may apply for a regular Class C license to continue
+                At original publication, the DMV described a reapplication process with a hold on non-domiciled CDL applications while issuance was paused.
+                The original DMV guidance also described a regular Class C license option for eligible applicants to continue
                 driving a noncommercial vehicle. Drivers should rely on their own notice
                 and the{" "}
                 <a

@@ -5,28 +5,29 @@ import Link from "next/link";
 const articleUrl = "https://www.onenesstransport.com/blog/how-to-calculate-trucking-fuel-surcharge";
 const articleImage = "https://www.onenesstransport.com/images/trucking-fuel-surcharge-calculator-2026.webp";
 const publishedTime = "2026-09-17T15:26:00-05:00";
+const modifiedTime = "2026-12-28";
 
 export const metadata: Metadata = {
-  title: "How to Calculate a Trucking Fuel Surcharge",
-  description: "Calculate a trucking fuel surcharge from a diesel benchmark, base price, MPG factor, and contract miles—then compare it with your actual fuel cost.",
+  title: "How to Calculate Fuel Surcharge per Mile: Trucking Formula",
+  description: "Calculate fuel surcharge per mile with the diesel benchmark minus base price, divided by MPG. Use worked examples, contract miles and our free calculator.",
   keywords: ["trucking fuel surcharge calculator", "how to calculate fuel surcharge", "diesel fuel surcharge formula", "owner operator fuel surcharge", "EIA diesel price", "fuel surcharge per mile"],
   authors: [{ name: "ONENESS TRANSPORT LLC" }],
   alternates: { canonical: articleUrl },
   openGraph: {
     type: "article", url: articleUrl,
-    title: "How to Calculate a Trucking Fuel Surcharge",
-    description: "A practical guide to diesel benchmarks, base prices, MPG factors, contract miles, and actual fuel-cost reconciliation.",
-    publishedTime, modifiedTime: publishedTime, authors: ["ONENESS TRANSPORT LLC"],
+    title: "How to Calculate Fuel Surcharge per Mile: Trucking Formula",
+    description: "Calculate fuel surcharge per mile with the diesel benchmark minus base price, divided by MPG. Use worked examples, contract miles and our free calculator.",
+    publishedTime, modifiedTime, authors: ["ONENESS TRANSPORT LLC"],
     images: [{ url: articleImage, width: 1672, height: 941, alt: "Owner-operator reviewing a fuel receipt and tablet beside a dark blue tractor and white dry van at a diesel island" }],
   },
-  twitter: { card: "summary_large_image", title: "How to Calculate a Trucking Fuel Surcharge", description: "Use the surcharge formula correctly, document the contract inputs, and compare the result with real fuel cost.", images: [articleImage] },
+  twitter: { card: "summary_large_image", title: "How to Calculate Fuel Surcharge per Mile: Trucking Formula", description: "Calculate fuel surcharge per mile with the diesel benchmark minus base price, divided by MPG. Use worked examples, contract miles and our free calculator.", images: [articleImage] },
 };
 
 const articleJsonLd = {
   "@context": "https://schema.org", "@type": "Article",
-  headline: "How to Calculate a Trucking Fuel Surcharge",
-  description: "A practical owner-operator guide to fuel surcharge formulas, diesel benchmarks, contract miles, and actual fuel-cost reconciliation.",
-  image: [articleImage], datePublished: publishedTime, dateModified: publishedTime,
+  headline: "How to Calculate Fuel Surcharge per Mile: Trucking Formula",
+  description: "Calculate fuel surcharge per mile with the diesel benchmark minus base price, divided by MPG. Use worked examples, contract miles and our free calculator.",
+  image: [articleImage], datePublished: publishedTime, dateModified: modifiedTime,
   author: { "@type": "Organization", name: "ONENESS TRANSPORT LLC", url: "https://www.onenesstransport.com" },
   publisher: { "@type": "Organization", name: "ONENESS TRANSPORT LLC", logo: { "@type": "ImageObject", url: "https://www.onenesstransport.com/logos/logo-header.png" } },
   mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
@@ -52,9 +53,9 @@ export default function FuelSurchargeArticle() {
         <header className="bg-slate-950 px-5 pb-16 pt-12 text-white lg:pb-20 lg:pt-16"><div className="mx-auto max-w-4xl">
           <nav aria-label="Breadcrumb" className="text-sm text-slate-400"><Link href="/" className="hover:text-orange-400">Home</Link><span className="mx-2" aria-hidden="true">/</span><Link href="/blog" className="hover:text-orange-400">Blog</Link></nav>
           <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-orange-400">Owner-Operator Rates &amp; Fuel Costs</p>
-          <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">How to Calculate a Trucking Fuel Surcharge</h1>
+          <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">How to Calculate Fuel Surcharge per Mile: Trucking Formula</h1>
           <p className="mt-6 max-w-3xl text-xl leading-9 text-slate-300">A fuel surcharge can adjust freight revenue when diesel changes, but only if the rate confirmation defines the benchmark, base price, MPG factor, mileage, and update date.</p>
-          <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-400"><span>By ONENESS TRANSPORT LLC</span><span aria-hidden="true">&middot;</span><time dateTime="2026-09-17">September 17, 2026</time><span aria-hidden="true">&middot;</span><span>12 min read</span></div>
+          <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-400"><span>By ONENESS TRANSPORT LLC</span><span aria-hidden="true">&middot;</span><time dateTime="2026-09-17">September 17, 2026</time><span aria-hidden="true"> &middot; </span><span>Updated <time dateTime="2026-12-28">December 28, 2026</time></span><span aria-hidden="true">&middot;</span><span>12 min read</span></div>
         </div></header>
 
         <div className="mx-auto -mt-8 max-w-6xl px-5"><div className="relative aspect-[16/9] overflow-hidden rounded-3xl border-4 border-white shadow-2xl"><Image src="/images/trucking-fuel-surcharge-calculator-2026.webp" alt="Owner-operator reviewing a fuel receipt and tablet beside a dark blue tractor and white dry van at a diesel island" fill priority sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" /></div></div>
@@ -63,6 +64,12 @@ export default function FuelSurchargeArticle() {
           <div className="min-w-0 text-[1.0625rem] leading-8 text-slate-700">
             <p className="text-xl leading-9">A fuel surcharge is a contract adjustment, not a substitute for pricing a profitable load. It can move with a published diesel benchmark while the linehaul stays fixed. The carrier still has to calculate actual fuel expense, deadhead, fixed costs, maintenance, time, and margin separately.</p>
             <p className="mt-6">The U.S. Energy Information Administration says it does not calculate, assess, regulate, or endorse a particular surcharge method. Shippers and transportation companies negotiate the terms privately, although many use EIA&apos;s weekly diesel data as an input. That makes the signed rate confirmation—not a generic online calculator—the controlling document for payment.</p>
+
+            
+            <section className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:p-7"><h2 className="text-xl font-black text-slate-950">How do you calculate a fuel surcharge (FSC)?</h2>
+              <p className="mt-3">For a common mileage-based contract, subtract the agreed base diesel price from the reference diesel price, divide by the contract MPG, and multiply by the agreed miles. For example, with illustrative values of $4.50 per gallon, $1.50 base price, 6 MPG and 500 paid miles, the surcharge is $0.50 per mile, or $250 for the load. The written agreement determines the benchmark, floor and rounding.</p>
+              <div className="mt-4 rounded-xl bg-white p-4 text-center font-black text-slate-950">($4.50 − $1.50) ÷ 6 MPG = $0.50/mi<br/>$0.50 × 500 miles = $250</div>
+              <p className="mt-3">Check this week’s national or regional benchmark on our <Link href="/diesel-prices" className={sourceClass}>weekly diesel price tracker</Link>. Then enter the reference price and your contract terms into the free calculator below. EIA publishes price data; it does not set a required surcharge or recommend a universal formula.</p></section>
 
             <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:p-6"><h2 className="text-xl font-black text-slate-950">Calculate your own fuel surcharge</h2><p className="mt-2 text-base leading-7 text-slate-700">Enter your contract benchmark, base price, MPG and miles to calculate the surcharge, compare estimated fuel expense, and check the paid amount.</p><Link href="/tools/fuel-surcharge-calculator" className="mt-4 inline-flex rounded-xl bg-slate-950 px-5 py-3 text-base font-bold text-white hover:bg-slate-800">Open the free Fuel Surcharge Calculator</Link></div>
 
@@ -92,7 +99,7 @@ export default function FuelSurchargeArticle() {
             <Section title="4. Keep surcharge revenue separate from actual fuel cost">
               <p>The surcharge formula estimates a contract adjustment. Actual fuel cost depends on the gallons purchased and the net price paid after discounts, fees, and taxes. For one load, use:</p>
               <div className="my-6 rounded-2xl bg-slate-950 p-6 text-center text-lg font-black text-white">Actual fuel cost = Gallons purchased × Net price per gallon</div>
-              <div className="my-6 rounded-2xl bg-slate-950 p-6 text-center text-lg font-black text-white">Actual fuel cost per all mile = Total fuel expense ÷ Loaded + Deadhead miles</div>
+              <div className="my-6 rounded-2xl bg-slate-950 p-6 text-center text-lg font-black text-white">Actual fuel cost per all mile = Total fuel expense ÷ (Loaded miles + Deadhead miles)</div>
               <p>A truck may beat the formula&apos;s assumed MPG on one trip and miss it on another because of weight, wind, grade, traffic, idle time, speed, weather, routing, or equipment condition. A fuel-card discount lowers actual expense but does not automatically change a benchmark-based surcharge unless the contract says it does.</p>
               <p className="mt-5">Track gallons and all odometer miles—not only paid miles. The <Link href="/blog/owner-operator-fuel-card-comparison-2026" className={sourceClass}>fuel-card comparison</Link> explains fees and discount structures, while the <Link href="/blog/how-to-calculate-trucking-cost-per-mile-owner-operators" className={sourceClass}>cost-per-mile guide</Link> shows how fuel fits beside fixed costs, maintenance, and owner pay.</p>
             </Section>
@@ -122,7 +129,7 @@ export default function FuelSurchargeArticle() {
 
             <Section title="Official sources">
               <ul className="mt-5 space-y-3"><li><a href="https://www.eia.gov/tools/Faqs/faq.php?id=2&t=5" target="_blank" rel="noopener noreferrer" className={sourceClass}>EIA: How do I calculate diesel fuel surcharges?</a> — explains that surcharges are privately negotiated and EIA does not calculate, regulate, or endorse a method.</li><li><a href="https://www.eia.gov/petroleum/gasdiesel/" target="_blank" rel="noopener noreferrer" className={sourceClass}>EIA Gasoline and Diesel Fuel Update</a> — current U.S. and regional on-highway diesel benchmarks and release dates.</li><li><a href="https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm" target="_blank" rel="noopener noreferrer" className={sourceClass}>EIA Weekly Retail Gasoline and Diesel Prices</a> — historical weekly diesel table, including taxes.</li></ul>
-              <p className="mt-5 text-sm text-slate-500">Sources and benchmark data reviewed September 17, 2026. This article is general business information, not legal, tax, accounting, or contract advice. Verify the current benchmark and the specific written agreement for every load.</p>
+              <p className="mt-5 text-sm text-slate-500">Historical benchmark data reviewed September 17, 2026; EIA methodology and calculator links checked December 28, 2026. This article is general business information, not legal, tax, accounting, or contract advice. Verify the current benchmark and the specific written agreement for every load.</p>
             </Section>
           </div>
 
