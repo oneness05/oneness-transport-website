@@ -1,6 +1,7 @@
 // EIA weekly retail diesel data via USDA Open Ag Transport Data, retrieved 2026-12-27.
 // Order: US, East Coast, New England, Central Atlantic, Lower Atlantic, Midwest, Gulf Coast, Rocky Mountains, West Coast, West Coast exc California, California.
 const snapshotRows: [string, ...number[]][] = [
+  ["2025-12-22", 3.544, 3.674, 4.047, 3.892, 3.557, 3.483, 3.214, 3.304, 4.205, 3.766, 4.711],
   ["2025-12-29", 3.5, 3.645, 4.035, 3.875, 3.522, 3.424, 3.184, 3.233, 4.156, 3.719, 4.66],
   ["2026-01-05", 3.477, 3.63, 4.024, 3.872, 3.502, 3.387, 3.172, 3.222, 4.128, 3.683, 4.641],
   ["2026-01-12", 3.459, 3.613, 4.01, 3.858, 3.484, 3.365, 3.16, 3.185, 4.11, 3.674, 4.613],
@@ -66,7 +67,7 @@ export const regionKeys = Object.keys(regionNames) as Region[];
 export const mapRegions: Region[] = ["ne","central","lower","midwest","gulf","rocky","westEx","ca"];
 export const sourceUrl = "https://agtransport.usda.gov/Fuel/Weekly-On-Highway-Diesel-Fuel-Prices/x88w-atzp/about_data";
 export const eiaUrl = "https://www.eia.gov/dnav/pet/pet_pri_gnd_a_epd2d_pte_dpgal_w.htm";
-export const feedUrl = "https://agtransport.usda.gov/resource/x88w-atzp.json?$select=date,region,diesel_price&$order=date%20DESC%2Cregion%20ASC&$limit=572";
+export const feedUrl = "https://agtransport.usda.gov/resource/x88w-atzp.json?$select=date,region,diesel_price&$order=date%20DESC%2Cregion%20ASC&$limit=583";
 export type Week = { date: string; prices: Record<Region, number> };
 export type DieselData = { weeks: Week[]; source: "feed" | "snapshot" };
 const regionAliases: Record<string, Region> = {
@@ -111,7 +112,7 @@ export function chooseDieselData(input: unknown, today: string): DieselData {
   if (!incoming.length || incoming.at(-1)!.date < snapshot.at(-1)!.date) return {weeks:snapshot,source:"snapshot"};
   const merged = new Map(snapshot.map(week=>[week.date,week]));
   for (const week of incoming) merged.set(week.date,week);
-  return {weeks:[...merged.values()].filter(week=>week.date<=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(-52),source:"feed"};
+  return {weeks:[...merged.values()].filter(week=>week.date<=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(-53),source:"feed"};
 }
 export type StateTile = { code: string; name: string; region: Region | null; x: number; y: number };
 const tiles: [string,string,Region|null,number,number][] = [
@@ -140,8 +141,22 @@ export function surcharge(price: number, base: number, mpg: number, miles: numbe
   const total = rate*miles;
   return Number.isFinite(total) ? {rate,total} : null;
 }
-export function previousWeek(weeks: Week[], current: Week): Week | undefined {
+/** Compare actual observation dates; a missing week must not be replaced by another period. */
+export function weekAtOffset(weeks: Week[], current: Week, offset: number): Week | undefined {
   const date = new Date(current.date+"T00:00:00Z");
-  date.setUTCDate(date.getUTCDate()-7);
+  date.setUTCDate(date.getUTCDate()-7*offset);
   return weeks.find(week=>week.date===date.toISOString().slice(0,10));
+}
+export function previousWeek(weeks: Week[], current: Week): Week | undefined {
+  return weekAtOffset(weeks,current,1);
+}
+export function priceChange(weeks: Week[], current: Week, region: Region, offset: number) {
+  const previous=weekAtOffset(weeks,current,offset);
+  if(!previous) return null;
+  const difference=current.prices[region]-previous.prices[region];
+  return {difference,percent:100*difference/previous.prices[region],previous:previous.prices[region],date:previous.date};
+}
+export function compareFuel(priceA: number,priceB: number,gallons: number) {
+  if(![priceA,priceB,gallons].every(Number.isFinite)||priceA<0||priceB<0||gallons<0||gallons>100000) return null;
+  return {costA:priceA*gallons,costB:priceB*gallons,difference:Math.abs(priceA-priceB)*gallons};
 }
