@@ -5,27 +5,28 @@ import Link from "next/link";
 const articleUrl = "https://www.onenesstransport.com/blog/owner-operator-fuel-card-comparison-2026";
 const articleImage = "https://www.onenesstransport.com/images/owner-operator-fuel-card-comparison-2026.webp";
 const publishedTime = "2026-08-24T12:36:00-05:00";
+const modifiedTime = "2026-12-28";
 
 export const metadata: Metadata = {
-  title: "AtoB vs Mudflap vs RTS Fuel Cards for Owner-Operators",
-  description: "Compare AtoB, Mudflap, and RTS fuel cards for owner-operators: current fees, networks, credit options, limitations, and a practical one-truck test.",
+  title: "AtoB vs RTS vs Mudflap: Fuel Cards for Owner-Operators",
+  description: "Compare AtoB vs RTS vs Mudflap fuel cards for new carriers: credit eligibility, prepaid options, fees, truck stop acceptance and real net fuel cost.",
   keywords: ["best fuel card for owner operators 2026", "AtoB vs Mudflap vs RTS", "truck fuel card comparison", "fuel cards for one truck companies", "owner operator diesel fuel discounts"],
   authors: [{ name: "ONENESS TRANSPORT LLC" }],
   alternates: { canonical: articleUrl },
   openGraph: {
     type: "article",
     url: articleUrl,
-    title: "AtoB vs Mudflap vs RTS: Fuel Cards for Owner-Operators",
-    description: "A neutral, fee-aware comparison for one-truck carriers choosing a diesel fuel program in 2026.",
+    title: "AtoB vs RTS vs Mudflap: Fuel Cards for Owner-Operators",
+    description: "Compare AtoB vs RTS vs Mudflap fuel cards for new carriers: credit eligibility, prepaid options, fees, truck stop acceptance and real net fuel cost.",
     publishedTime,
-    modifiedTime: publishedTime,
+    modifiedTime,
     authors: ["ONENESS TRANSPORT LLC"],
     images: [{ url: articleImage, width: 1672, height: 941, alt: "Owner-operator comparing three unbranded fuel-card options beside a dry van truck" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AtoB vs Mudflap vs RTS Fuel Cards",
-    description: "Compare public fees, payment models, discount networks, and practical limitations for a one-truck carrier.",
+    title: "AtoB vs RTS vs Mudflap: Fuel Cards for Owner-Operators",
+    description: "Compare AtoB vs RTS vs Mudflap fuel cards for new carriers: credit eligibility, prepaid options, fees, truck stop acceptance and real net fuel cost.",
     images: [articleImage],
   },
 };
@@ -33,11 +34,11 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "AtoB vs Mudflap vs RTS: Fuel Cards for Owner-Operators in 2026",
-  description: "A neutral comparison of AtoB, Mudflap, and RTS fuel-card fees, payment models, discount networks, and limitations for small trucking companies.",
+  headline: "AtoB vs RTS vs Mudflap: Fuel Cards for Owner-Operators",
+  description: "Compare AtoB vs RTS vs Mudflap fuel cards for new carriers: credit eligibility, prepaid options, fees, truck stop acceptance and real net fuel cost.",
   image: [articleImage],
   datePublished: publishedTime,
-  dateModified: publishedTime,
+  dateModified: modifiedTime,
   author: { "@type": "Organization", name: "ONENESS TRANSPORT LLC", url: "https://www.onenesstransport.com" },
   publisher: { "@type": "Organization", name: "ONENESS TRANSPORT LLC", logo: { "@type": "ImageObject", url: "https://www.onenesstransport.com/logos/logo-header.png" } },
   mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
@@ -67,10 +68,10 @@ export default function OwnerOperatorFuelCardComparisonArticle() {
               <Link href="/" className="hover:text-orange-400">Home</Link><span className="mx-2" aria-hidden="true">/</span><Link href="/blog" className="hover:text-orange-400">Blog</Link>
             </nav>
             <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-orange-400">Fuel Cards &amp; Owner-Operator Costs</p>
-            <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">AtoB vs Mudflap vs RTS: Fuel Cards for Owner-Operators in 2026</h1>
+            <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">AtoB vs RTS vs Mudflap: Fuel Cards for Owner-Operators</h1>
             <p className="mt-6 max-w-3xl text-xl leading-9 text-slate-300">A neutral comparison of public fees, payment models, discount networks, and practical limitations for a one-truck carrier.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-400">
-              <span>By ONENESS TRANSPORT LLC</span><span aria-hidden="true">&middot;</span><time dateTime="2026-08-24">August 24, 2026</time><span aria-hidden="true">&middot;</span><span>10 min read</span>
+              <span>By ONENESS TRANSPORT LLC</span><span aria-hidden="true">&middot;</span><time dateTime="2026-08-24">August 24, 2026</time><span aria-hidden="true"> &middot; </span><span>Updated <time dateTime="2026-12-28">December 28, 2026</time></span><span aria-hidden="true">&middot;</span><span>10 min read</span>
             </div>
           </div>
         </header>
@@ -84,16 +85,23 @@ export default function OwnerOperatorFuelCardComparisonArticle() {
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0 text-[1.0625rem] leading-8 text-slate-700">
             <p className="text-xl leading-9">The best fuel card is not necessarily the one advertising the largest discount. For a one-truck company, the real winner is the program that produces the lowest final diesel price on the lanes you actually run—after monthly charges, funding costs, detours, payment timing, and out-of-network limitations are counted.</p>
-            <p className="mt-6">This comparison reviews AtoB, Mudflap, and RTS using public information available on August 24, 2026. Each company offers more than one product or account configuration, and approval and final terms can vary. ONENESS TRANSPORT LLC has no paid relationship with these providers and receives no compensation if you apply.</p>
+            <p className="mt-6">This comparison reviews AtoB, Mudflap, and RTS using public information originally reviewed on August 24, 2026, with the fuel-card pricing, credit and network details checked again on December 28, 2026. Each company offers more than one product or account configuration, and approval and final terms can vary. ONENESS TRANSPORT LLC has no paid relationship with these providers and receives no compensation if you apply.</p>
 
             <section className="mt-10 rounded-2xl border border-orange-200 bg-orange-50 p-6 sm:p-8">
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-700">Quick answer</p>
               <ul className="mt-5 space-y-3">
-                <Bullet><strong>AtoB</strong> offers prepaid and credit options with published setup and monthly pricing, broad Visa acceptance, and discounts concentrated in its network.</Bullet>
+                <Bullet><strong>AtoB</strong> offers prepaid and credit options with published setup and monthly pricing, broad card acceptance, and discounts concentrated in its network.</Bullet>
                 <Bullet><strong>Mudflap</strong> publishes no annual, monthly, per-card, subscription, or interest charge, but the charge card requires approval and certain late, returned-payment, and non-ACH fees can apply.</Bullet>
                 <Bullet><strong>RTS</strong> offers credit and self-funded choices with discounts in its RTS Plus network, but complete account-level pricing is not public; request a written quote and fee schedule.</Bullet>
               </ul>
             </section>
+
+            
+            <section className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:p-7"><h2 className="text-xl font-black text-slate-950">AtoB vs RTS: the quick answer for a new carrier</h2>
+              <p className="mt-3"><strong>Does AtoB offer credit lines to newly authorized carriers?</strong> Flex is the credit product, but approval is not automatic. AtoB’s <a href="https://atob.com/fuel-card-application-requirements" className={linkClass} target="_blank" rel="noopener noreferrer">application information</a> asks for business documentation and revenue history; a new MC number alone does not establish a credit limit. Ask whether a brand-new authority qualifies, what statements are required, and how repayment works. Unlimited uses prepaid funds instead of a credit line.</p>
+              <h3 className="mt-5 font-black text-slate-950">Where is the RTS fuel card accepted?</h3><p className="mt-2">RTS’s <a href="https://rtsinc.com/resources/faqs" className={linkClass} target="_blank" rel="noopener noreferrer">FAQ</a> says discounts require a participating RTS Plus location and payment at the pump. Its <a href="https://rtsinc.com/trucking-services/fuel-cards" className={linkClass} target="_blank" rel="noopener noreferrer">fuel-card page</a> lists partners such as Pilot Flying J, Road Ranger and QuikTrip; not every station in a chain necessarily participates. Check the RTS app’s Fuel map for the exact stop and price.</p>
+              <h3 className="mt-5 font-black text-slate-950">Which is better for owner-operators?</h3><p className="mt-2">Neither wins on every lane. Compare actual prices, acceptance, written fees, funding timing and the credit or prepaid model. Mudflap also offers an app-based payment option distinct from its charge card. Use the free <Link href="/diesel-prices" className={linkClass}>diesel price tracker</Link> for regional planning and our <Link href="/tools/trucking-fuel-cost-calculator" className={linkClass}>fuel cost calculator</Link> for trip-level costs.</p>
+              <p className="mt-4 text-sm text-slate-600">Example only: a 150-gallon fill at $4.20 costs $630; at $4.30 it costs $645. A $15 detour or payment fee erases that $15 difference. These are hypothetical prices, not provider offers.</p></section>
 
             <ArticleSection number="1" title="Side-by-side comparison">
               <div className="overflow-x-auto rounded-2xl border border-slate-200">
@@ -101,9 +109,9 @@ export default function OwnerOperatorFuelCardComparisonArticle() {
                   <caption className="sr-only">AtoB, Mudflap, and RTS fuel card comparison</caption>
                   <thead className="bg-slate-950 text-white"><tr><th scope="col" className="px-4 py-4 sm:px-6">Provider</th><th scope="col" className="px-4 py-4 sm:px-6">Public pricing</th><th scope="col" className="px-4 py-4 sm:px-6">Payment model</th><th scope="col" className="px-4 py-4 sm:px-6">Network and key limit</th></tr></thead>
                   <tbody className="divide-y divide-slate-200">
-                    <CompareRow provider="AtoB" pricing="$35 setup. Unlimited: $3 per active card/month. Flex: $15/month for 1–5 cards, then $3 per additional card. Premium is another $3 per card/month." model="Unlimited is prepaid; Flex is a credit product with a line determined during application." limit="Accepted where Visa is accepted. Advertised average discounts apply through the AtoB Discount Network, not automatically at every station." />
-                    <CompareRow provider="Mudflap" pricing="No annual, monthly, per-card, subscription, or interest charge. Other charges can apply for late or returned payments and non-ACH payment." model="Business charge card, subject to credit approval." limit="Accepted for fuel where Visa is accepted; public page lists 3,600+ partner stops and a 2¢/gal out-of-network discount." />
-                    <CompareRow provider="RTS" pricing="RTS advertises zero monthly fees. Setup, transaction, funding, late-payment, and other account-specific charges are not fully published; quote required." model="Fleet One credit, Self-Funded, and Total Fleet options. Public page lists credit lines up to $3,200 per truck per week for Fleet One." limit="Discounts require an in-network RTS Plus location and use of the card at the pump; no discount is available out of network." />
+                    <CompareRow provider="AtoB" pricing="Published comparison: Unlimited $3 per active card/month; Flex $15/month for 1–5 cards, then $3 per extra card. Setup and add-on terms: confirm in writing." model="Unlimited is prepaid; Flex is a credit product with a line determined during application." limit="Check the network shown on your issued card. Discounts are concentrated at participating stops, not automatically at every accepted location." />
+                    <CompareRow provider="Mudflap" pricing="No annual, monthly, per-card, subscription, or interest charge. Other charges can apply for late or returned payments and non-ACH payment." model="Business charge card, subject to credit approval." limit="Accepted for fuel where Visa is accepted; public page lists participating partner stops and a 2¢/gal out-of-network discount." />
+                    <CompareRow provider="RTS" pricing="Complete setup, monthly, transaction and funding charges are not published consistently; request a written fee schedule." model="Fleet One credit, Self-Funded, and Total Fleet options. Public page lists credit lines up to $3,200 per truck per week for Fleet One." limit="Discounts require an in-network RTS Plus location and use of the card at the pump; no discount is available out of network." />
                   </tbody>
                 </table>
               </div>
@@ -111,20 +119,20 @@ export default function OwnerOperatorFuelCardComparisonArticle() {
             </ArticleSection>
 
             <ArticleSection number="2" title="AtoB: published pricing and broad acceptance">
-              <p>AtoB separates its primary products by funding model. AtoB Unlimited is prepaid: the carrier loads money before spending. AtoB Flex is a credit product paid after the billing period, with the credit line set through underwriting. AtoB&apos;s official comparison lists a $35 setup fee, $3 per active card each month for Unlimited, and $15 per month for one to five Flex cards. The optional Premium package adds $3 per card monthly.</p>
-              <p className="mt-5">Both products can be used where Visa is accepted and include spend limits, IFTA reporting, and accounting exports. AtoB advertises average network discounts of 42 cents per gallon on truck diesel, based on its customer transactions at partner truck stops during the second half of 2025. That is historical network performance—not a promise that a Texas-to-Midwest route will receive that discount at every stop.</p>
+              <p>AtoB separates its primary products by funding model. AtoB Unlimited is prepaid: the carrier loads money before spending. AtoB Flex is a credit product paid after the billing period, with the credit line set through underwriting. AtoB’s fuel-card comparison lists $3 per active card each month for Unlimited and $15 per month for one to five Flex cards. Its published setup-fee information differs across product pages, so request a current written fee schedule, including optional Premium fees, rather than relying on an older advertised amount.</p>
+              <p className="mt-5">AtoB describes broad payment acceptance and fleet spending controls, but its official product materials refer to different card networks. Verify the network on the specific card you receive, and distinguish where it can be used from where the discounted diesel price applies. Check the actual station price and reporting features for your account.</p>
               <p className="mt-5">For a new authority with tight cash flow, compare the certainty of prepaid funding with the cost and payment discipline of Flex. Read the current <a href="https://www.atob.com/fuel-cards" target="_blank" rel="noopener noreferrer" className={linkClass}>AtoB fuel-card pricing and features</a> before applying because billing terms and fees can change.</p>
             </ArticleSection>
 
             <ArticleSection number="3" title="Mudflap: no recurring card fee, but approval still matters">
-              <p>Mudflap states that its fuel card has no annual, monthly, per-card, subscription, or interest charge. Its public page says the card works for fuel anywhere Visa is accepted, gives the displayed Mudflap price at more than 3,600 partner stops, and provides a 2-cent-per-gallon discount outside the partner network.</p>
+              <p>Mudflap states that its fuel card has no annual, monthly, per-card, subscription, or interest charge. Its public page says the card works for fuel anywhere Visa is accepted, gives the displayed Mudflap price at participating partner stops, and provides a 2-cent-per-gallon discount outside the partner network.</p>
               <p className="mt-5">“No monthly fee” does not mean every possible account event is free. Mudflap discloses that fees may apply to returned payments, late payments, and payments made by methods other than ACH. The card is also subject to credit approval. Eligible applicants include sole proprietors and U.S. businesses formed as LLCs or corporations with an EIN; owners must provide identity and address information.</p>
               <p className="mt-5">Mudflap says its underwriting considers business financial standing, financial history, credit scores, and on-time payments. Review the current <a href="https://www.mudflapinc.com/fuel-card" target="_blank" rel="noopener noreferrer" className={linkClass}>Mudflap card page</a> and the linked Business Charge Card Agreement—not just the marketing summary—before accepting an account.</p>
             </ArticleSection>
 
             <ArticleSection number="4" title="RTS: trucking-focused network with quote-based details">
               <p>RTS presents three fuel-card paths. Fleet One is its popular credit option and advertises lines up to $3,200 per truck per week. Self-Funded lets a carrier upload money using debit or credit, and Total Fleet is positioned for larger operations. The RTS app provides route-based station search, spending limits, Card Lock, and maintenance-location information.</p>
-              <p className="mt-5">RTS advertises an average discount of 45 cents per gallon at more than 4,000 fuel stations and zero monthly fees. Its FAQ also makes an important limitation clear: the discount requires an RTS Plus network location and use of the card at the pump; there is no discount out of network. The complete fee schedule and final account terms are not published on the main fuel-card pages, so a written quote is required for a responsible cost comparison.</p>
+              <p className="mt-5">RTS advertises an average network discount at thousands of participating stations, not a guaranteed discount on every fill. Its FAQ also makes an important limitation clear: the discount requires an RTS Plus network location and use of the card at the pump; there is no discount out of network. The complete fee schedule and final account terms are not published on the main fuel-card pages, so a written quote is required for a responsible cost comparison.</p>
               <p className="mt-5">RTS also markets better fuel savings when fuel and factoring are bundled. Evaluate each service separately before bundling: a fuel discount should not distract from factoring rates, contract length, notice requirements, reserve terms, or termination costs. Start with the official <a href="https://rtsinc.com/trucking-services/fuel-cards" target="_blank" rel="noopener noreferrer" className={linkClass}>RTS fuel-card overview</a> and <a href="https://rtsinc.com/resources/faqs" target="_blank" rel="noopener noreferrer" className={linkClass}>RTS FAQ</a>.</p>
             </ArticleSection>
 
