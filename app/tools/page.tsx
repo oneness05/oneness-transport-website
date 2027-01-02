@@ -113,6 +113,7 @@ export default function ToolsPage() {
             <ul className="mt-5 divide-y divide-slate-200">
               <li className="py-4"><Link href="/blog/how-to-calculate-trucking-cost-per-mile-owner-operators" className="font-bold leading-6 text-orange-700 underline underline-offset-4 hover:text-orange-800">How to calculate trucking cost per mile</Link></li>
               <li className="py-4"><Link href="/blog/how-to-calculate-trucking-fuel-surcharge" className="font-bold leading-6 text-orange-700 underline underline-offset-4 hover:text-orange-800">How to calculate a fuel surcharge</Link></li>
+              <li className="py-4"><a href="/worksheets/diesel-stop-comparison.pdf" className="font-bold text-orange-800 underline underline-offset-4 hover:text-orange-950">Compare two diesel stops (fillable PDF)</a></li>
               <li className="py-4"><Link href="/blog/owner-operator-preventive-maintenance-checklist-2026" className="font-bold leading-6 text-orange-700 underline underline-offset-4 hover:text-orange-800">Owner-operator maintenance checklist</Link></li>
               <li className="pt-4"><Link href="/blog" className="font-bold text-slate-900 hover:text-orange-700">Explore the trucking blog &rarr;</Link></li>
             </ul>
