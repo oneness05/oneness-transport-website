@@ -72,6 +72,9 @@ export default function Page() {
         </summary>
         <div className="mt-4 -mx-4 sm:-mx-6"><TruckingFuelCostCalculator/></div>
       </details>
+      <p id="diesel-stop-worksheet" className="mx-auto mt-5 max-w-6xl scroll-mt-28 px-4 text-sm leading-6 text-slate-700 sm:px-6 sm:text-base">
+        <a href="/worksheets/diesel-stop-comparison.pdf" className="font-bold text-orange-800 underline underline-offset-4 hover:text-orange-950">Compare two diesel stops (fillable PDF)</a>. Check whether a fuel discount covers the extra miles and fees.
+      </p>
     </div>
     <section className="px-5 pt-10 sm:pt-14" aria-labelledby="quick-how-heading">
       <div className="mx-auto max-w-5xl">
